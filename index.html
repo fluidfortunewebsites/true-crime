@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cold Case Files — A True Crime Research Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black:       #0a0a0a;
+      --deep:        #111111;
+      --surface:     #1a1918;
+      --paper:       #1e1c18;
+      --amber:       #c8922a;
+      --amber-dim:   #7a5618;
+      --cold-blue:   #4a7fa5;
+      --cold-dim:    #2a4a62;
+      --cream:       #d4c9a8;
+      --cream-dim:   #8a7d62;
+      --red:         #8b1a1a;
+      --red-bright:  #c0392b;
+      --rule:        rgba(200,146,42,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--cream);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── VENETIAN BLIND HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-blinds {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(0,0,0,0.85) 0px,
+        rgba(0,0,0,0.85) 18px,
+        rgba(20,18,14,0.3) 18px,
+        rgba(20,18,14,0.3) 22px
+      );
+      z-index: 1;
+      animation: blindsShift 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes blindsShift {
+      0%   { background-position: 0 0; }
+      100% { background-position: 0 8px; }
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center,
+        transparent 30%,
+        rgba(0,0,0,0.6) 70%,
+        rgba(0,0,0,0.95) 100%
+      );
+      z-index: 2;
+    }
+
+    .hero-spotlight {
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 900px;
+      background: radial-gradient(ellipse at top,
+        rgba(200,146,42,0.08) 0%,
+        transparent 70%
+      );
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding: 2rem;
+      animation: fadeUp 1.4s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      letter-spacing: 0.06em;
+      line-height: 0.9;
+      color: var(--cream);
+      text-shadow:
+        0 0 80px rgba(200,146,42,0.15),
+        2px 2px 0 rgba(0,0,0,0.8);
+      margin-bottom: 0.3em;
+    }
+
+    .hero-title span {
+      color: var(--amber);
+      display: block;
+    }
+
+    .hero-rule {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+      margin: 1.5rem auto;
+    }
+
+    .hero-subtitle {
+      font-family: 'Special Elite', cursive;
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: var(--cream-dim);
+      letter-spacing: 0.08em;
+      max-width: 520px;
+      line-height: 1.7;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-disclaimer {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--amber-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+      50%       { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
+    }
+
+    .scroll-indicator span {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--amber-dim);
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--amber-dim);
+      fill: none;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      position: relative;
+      padding: 5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .section-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    /* ── ABOUT / INTRO ── */
+    .about {
+      background: var(--deep);
+      border-top: 1px solid var(--rule);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--cream-dim);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p strong {
+      color: var(--cream);
+      font-style: italic;
+    }
+
+    .about-callout {
+      background: var(--paper);
+      border-left: 3px solid var(--amber);
+      padding: 2rem 2rem 2rem 2.5rem;
+      font-family: 'Special Elite', cursive;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--cream);
+      position: relative;
+    }
+
+    .about-callout::before {
+      content: '"';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: var(--amber);
+      opacity: 0.2;
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
+      line-height: 1;
+    }
+
+    .about-meta {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .about-meta-item {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .about-meta-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--amber);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .about-meta-value {
+      font-size: 0.85rem;
+      color: var(--cream-dim);
+    }
+
+    /* ── CASE FILES GRID ── */
+    .cases {
+      background: var(--black);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5px;
+      margin-top: 3rem;
+      border: 1px solid var(--rule);
+    }
+
+    .case-card {
+      background: var(--surface);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      display: block;
+      border: 1px solid transparent;
+    }
+
+    .case-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--amber);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s ease;
+    }
+
+    .case-card:hover {
+      background: var(--paper);
+      border-color: var(--rule);
+    }
+
+    .case-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .case-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 3rem;
+    }
+
+    .case-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--amber);
+      opacity: 0.15;
+      line-height: 1;
+      margin-bottom: -1rem;
+      display: block;
+    }
+
+    .case-status {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .case-status.unsolved  { color: var(--red-bright); border-color: var(--red); }
+    .case-status.convicted { color: var(--cold-blue);  border-color: var(--cold-dim); }
+    .case-status.ongoing   { color: var(--amber);      border-color: var(--amber-dim); }
+
+    .case-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .case-card:hover .case-title {
+      color: var(--amber);
+    }
+
+    .case-meta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--amber-dim);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .case-summary {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--cream-dim);
+    }
+
+    .case-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .case-card:hover .case-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── FEATURED CASE ── */
+    .featured-label {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .featured-badge {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--amber-dim);
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      width: fit-content;
+    }
+
+    .zodiac-cipher {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      line-height: 2;
+      color: var(--amber-dim);
+      opacity: 0.5;
+      letter-spacing: 0.1em;
+      word-break: break-all;
+    }
+
+    /* ── CONTRIBUTORS ── */
+    .contributors {
+      background: var(--deep);
+      border-top: 1px solid var(--rule);
+    }
+
+    .contributors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .contributor-card {
+      background: var(--paper);
+      padding: 2.5rem 2rem;
+      position: relative;
+      border-bottom: 3px solid var(--amber-dim);
+      transition: border-color 0.3s;
+    }
+
+    .contributor-card:hover {
+      border-bottom-color: var(--amber);
+    }
+
+    .contributor-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--amber-dim);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--amber);
+    }
+
+    .contributor-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .contributor-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .contributor-bio {
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: var(--cream-dim);
+    }
+
+    .contributor-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid var(--amber-dim);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contributor-link:hover {
+      color: var(--cream);
+      border-color: var(--cream-dim);
+    }
+
+    /* ── METHODOLOGY ── */
+    .methodology {
+      background: var(--black);
+      border-top: 1px solid var(--rule);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .method-item {
+      position: relative;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .method-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--amber);
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: -0.5rem;
+    }
+
+    .method-title {
+      font-family: 'Special Elite', cursive;
+      font-size: 1rem;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+
+    .method-text {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--cream-dim);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid var(--rule);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+
+    .footer-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--cream-dim);
+      line-height: 2;
+    }
+
+    .footer-disclaimer {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.72rem;
+      color: var(--amber-dim);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+      border-bottom: 1px solid rgba(200,146,42,0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--amber);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--amber);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ── HORIZONTAL RULE DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--amber-dim), transparent);
+      margin: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid      { grid-template-columns: 1fr; gap: 2rem; }
+      .case-card.featured { grid-template-columns: 1fr; }
+      .method-grid     { grid-template-columns: 1fr; }
+      .nav-links       { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Cold Case Files</a>
+    <ul class="nav-links">
+      <li><a href="#cases">Cases</a></li>
+      <li><a href="#contributors">Contributors</a></li>
+      <li><a href="#methodology">Methodology</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blinds"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-spotlight"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">An Independent Research Archive &nbsp;·&nbsp; Est. 2024</p>
+      <h1 class="hero-title">
+        Cold<br>
+        <span>Case</span><br>
+        Files
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-subtitle">
+        Twenty years of research into America's most haunting unsolved crimes.
+        Documented. Analyzed. Never forgotten.
+      </p>
+      <p class="hero-disclaimer">[ Independent Research — Not affiliated with any law enforcement agency ]</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <p class="section-label">About This Archive</p>
+      <h2 class="section-heading">The Work Behind The Files</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            This archive represents <strong>over two decades of independent research</strong> into
+            America's most complex and enduring criminal cases. It is not sensationalism.
+            It is not entertainment. It is the record of a sustained, serious inquiry into
+            crimes that demand answers.
+          </p>
+          <p>
+            Beginning with the Zodiac Killer — one of the most documented and yet most
+            elusive mysteries in American criminal history — this work grew out of a
+            community of dedicated researchers, analysts, and investigators, both amateur
+            and professional, who refused to let these cases fade.
+          </p>
+          <p>
+            The cases examined here span decades, jurisdictions, and methods. What they
+            share is the weight of unresolved questions — and the belief that sustained,
+            careful attention matters.
+          </p>
+          <div class="about-meta">
+            <div class="about-meta-item">
+              <span class="about-meta-label">Research Span</span>
+              <span class="about-meta-value">20+ years, ongoing</span>
+            </div>
+            <div class="about-meta-item">
+              <span class="about-meta-label">Primary Cases</span>
+              <span class="about-meta-value">4 active investigations</span>
+            </div>
+            <div class="about-meta-item">
+              <span class="about-meta-label">Affiliation</span>
+              <span class="about-meta-value">Independent / ZodiacKiller.com community</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="about-callout">
+            The Zodiac's letters taunted investigators for decades. The ciphers still
+            hold secrets. The victims deserve more than a cold file in a cabinet.
+            This is an attempt to keep the light on.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CASE FILES -->
+  <section class="cases" id="cases">
+    <div class="section-inner">
+      <p class="section-label">Active Case Files</p>
+      <h2 class="section-heading">Open Investigations</h2>
+
+      <div class="cases-grid">
+
+        <!-- FEATURED: ZODIAC -->
+        <a href="zodiac/index.html" class="case-card featured">
+          <div class="featured-label">
+            <span class="featured-badge">Featured Research</span>
+            <span class="case-number">01</span>
+            <span class="case-status unsolved">Unsolved</span>
+            <div class="zodiac-cipher">
+              HER&gt;pl^VFB|ztUFDOIHOS<br>
+              TGND+UlY|AFqDb&lt;AMq
+            </div>
+          </div>
+          <div>
+            <p class="case-meta">Northern California &nbsp;·&nbsp; 1968–1969 (confirmed) &nbsp;·&nbsp; 20+ yrs research</p>
+            <h3 class="case-title">The Zodiac Killer</h3>
+            <p class="case-summary">
+              An unidentified serial killer who operated in Northern California in the late
+              1960s, taunting police and the press with a series of cryptic letters and
+              ciphers. At least five confirmed victims. Possibly more. The case has never
+              been officially solved, and the killer's identity remains one of the most
+              debated questions in American criminal history.
+            </p>
+            <p class="case-summary" style="margin-top:0.8rem;">
+              This section draws on twenty years of active research, participation in the
+              ZodiacKiller.com community — one of the foremost archives of case
+              documentation on the internet — and correspondence with researchers,
+              investigators, and analysts working the case across multiple decades.
+            </p>
+            <span class="case-arrow">Enter the file &rarr;</span>
+          </div>
+        </a>
+
+        <!-- McSTAY -->
+        <a href="mcstay/index.html" class="case-card">
+          <span class="case-number">02</span>
+          <span class="case-status convicted">Convicted</span>
+          <p class="case-meta">San Diego, CA &nbsp;·&nbsp; 2010</p>
+          <h3 class="case-title">The McStay Family Murders</h3>
+          <p class="case-summary">
+            In February 2010, the McStay family of four vanished from their Fallbrook,
+            California home. Three years later their remains were found in the Mojave
+            Desert. Charles "Chase" Merritt was convicted of their murders in 2019.
+            The case for and against that verdict remains deeply contested.
+          </p>
+          <span class="case-arrow">Enter the file &rarr;</span>
+        </a>
+
+        <!-- FRANK GIRARDOT -->
+        <a href="girardot/index.html" class="case-card">
+          <span class="case-number">03</span>
+          <span class="case-status ongoing">Ongoing</span>
+          <p class="case-meta">Southern California &nbsp;·&nbsp; Various</p>
+          <h3 class="case-title">The Girardot Files</h3>
+          <p class="case-summary">
+            A dedicated section examining cases researched and written about by veteran
+            true crime author and journalist Frank C. Girardot. From gang violence to
+            celebrity crime, Girardot's career spans some of Southern California's most
+            significant criminal cases.
+          </p>
+          <span class="case-arrow">Enter the file &rarr;</span>
+        </a>
+
+        <!-- SoCal Organized Crime -->
+        <a href="socal-oc/index.html" class="case-card">
+          <span class="case-number">04</span>
+          <span class="case-status ongoing">Ongoing</span>
+          <p class="case-meta">Southern California &nbsp;·&nbsp; 1950s–Present</p>
+          <h3 class="case-title">Southern California Organized Crime</h3>
+          <p class="case-summary">
+            An examination of the known structure, history, and operation of organized
+            criminal networks in Southern California — from the decline of the traditional
+            mob to the rise of street and prison gangs and the complex ecosystem that
+            replaced it.
+          </p>
+          <span class="case-arrow">Enter the file &rarr;</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTRIBUTORS -->
+  <section class="contributors" id="contributors">
+    <div class="section-inner">
+      <p class="section-label">Key Contributors</p>
+      <h2 class="section-heading">The Researchers</h2>
+      <div class="contributors-grid">
+
+        <div class="contributor-card">
+          <div class="contributor-avatar">TV</div>
+          <p class="contributor-name">Tom Voigt</p>
+          <p class="contributor-role">Founder, ZodiacKiller.com</p>
+          <p class="contributor-bio">
+            Tom Voigt is the founder of ZodiacKiller.com, one of the internet's most
+            comprehensive and long-running archives dedicated to the Zodiac case.
+            A researcher and author whose work shaped the modern study of the case,
+            Voigt has spent decades cataloguing evidence, letters, ciphers, and
+            suspect research. Full biography on his dedicated page.
+          </p>
+          <a href="contributors/voigt.html" class="contributor-link">View full profile &rarr;</a>
+        </div>
+
+        <div class="contributor-card">
+          <div class="contributor-avatar">FG</div>
+          <p class="contributor-name">Frank C. Girardot</p>
+          <p class="contributor-role">Author &amp; Journalist</p>
+          <p class="contributor-bio">
+            Frank C. Girardot is a veteran Southern California journalist and true crime
+            author whose career has taken him from the newsroom to the crime scene.
+            His work has documented some of the region's most significant criminal cases
+            with rigorous, street-level reporting. Full biography and case list on his
+            dedicated page.
+          </p>
+          <a href="contributors/girardot.html" class="contributor-link">View full profile &rarr;</a>
+        </div>
+
+        <div class="contributor-card">
+          <div class="contributor-avatar">[ ]</div>
+          <p class="contributor-name">The Researcher</p>
+          <p class="contributor-role">Archive Curator &amp; Primary Analyst</p>
+          <p class="contributor-bio">
+            The primary voice behind this archive. Twenty years of active participation
+            in the ZodiacKiller.com community, independent case analysis, and sustained
+            research across multiple cold cases. Identity maintained behind the curtain —
+            the work speaks for itself.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- METHODOLOGY -->
+  <section class="methodology" id="methodology">
+    <div class="section-inner">
+      <p class="section-label">How We Work</p>
+      <h2 class="section-heading">Research Methodology</h2>
+      <div class="method-grid">
+        <div class="method-item">
+          <div class="method-num">01</div>
+          <h3 class="method-title">Primary Sources First</h3>
+          <p class="method-text">
+            All analysis begins with primary documentation — original police reports,
+            court transcripts, physical evidence records, and direct correspondence.
+            Secondary sources are cited clearly and distinguished from the record.
+          </p>
+        </div>
+        <div class="method-item">
+          <div class="method-num">02</div>
+          <h3 class="method-title">Community Intelligence</h3>
+          <p class="method-text">
+            The ZodiacKiller.com community and related forums represent decades of
+            collective analysis. This archive draws on that intelligence while maintaining
+            independent critical standards — community consensus is noted, not deferred to.
+          </p>
+        </div>
+        <div class="method-item">
+          <div class="method-num">03</div>
+          <h3 class="method-title">No Conclusions Without Evidence</h3>
+          <p class="method-text">
+            Speculation is labeled as speculation. Opinion is labeled as opinion. The
+            evidentiary record is treated separately from interpretive analysis. This
+            archive does not name suspects without documented basis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Cold Case Files</div>
+      <p class="footer-text">
+        truecrime.fluidfortune.com &nbsp;·&nbsp; An independent research archive<br>
+        Not affiliated with law enforcement or any official investigative body
+      </p>
+      <p class="footer-disclaimer">
+        This site is dedicated to research, documentation, and public interest journalism.
+        All case information is drawn from public records, court documents, published reporting,
+        and community research. The names of victims are used with respect.
+        This is not entertainment — it is a record.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
