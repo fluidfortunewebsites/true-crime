@@ -4,20 +4,31 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Frank C. Girardot — Cold Case Files</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0a0a0a;color:#d4c9a8;font-family:'Libre Baskerville',Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,5rem);letter-spacing:0.05em;color:#c8922a;margin-bottom:1rem}
-p{font-size:0.9rem;line-height:1.8;color:#8a7d62;max-width:480px;margin-bottom:2rem}
-a{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:#c8922a;text-decoration:none;border-bottom:1px solid #7a5618;padding-bottom:2px}
-.label{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:#7a5618;margin-bottom:1rem}
+body{background:#09090b;color:#d4cfc8;font-family:'Libre Baskerville',Georgia,serif;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:2rem;}
+.label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.35em;
+  text-transform:uppercase;color:#c8922a;margin-bottom:1rem;}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,10vw,5.5rem);
+  letter-spacing:0.05em;line-height:0.9;color:#d4cfc8;margin-bottom:1.2rem;}
+h1 span{color:#c8922a;}
+p{font-family:Georgia,serif;font-size:0.9rem;line-height:1.8;color:#8a8278;
+  max-width:480px;margin-bottom:2rem;}
+a{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;
+  text-transform:uppercase;color:#c8922a;text-decoration:none;
+  border-bottom:1px solid;padding-bottom:2px;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.5;}
 </style>
 </head>
 <body>
 <div class="label">Contributor · Crime Journalist</div>
-<h1>Frank C. Girardot</h1>
-<p>Veteran Southern California journalist. San Gabriel Valley Tribune, Pasadena Star-News. True crime author. Personal friend and contributor to this archive.</p>
-<a href="/">← Return to Cold Case Files</a>
+<h1>Frank C. <span>Girardot</span></h1>
+<p>Veteran Southern California journalist — San Gabriel Valley Tribune, Pasadena Star-News. True crime author. Personal friend and contributor to this archive.</p>
+<a href="/">← Cold Case Files Hub</a>
 </body>
 </html>

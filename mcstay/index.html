@@ -3,21 +3,1336 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>The McStay Family — Cold Case Files</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>The McStay Files — Cold Case Research Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0a0a0a;color:#d4c9a8;font-family:'Libre Baskerville',Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,5rem);letter-spacing:0.05em;color:#c8922a;margin-bottom:1rem}
-p{font-size:0.9rem;line-height:1.8;color:#8a7d62;max-width:480px;margin-bottom:2rem}
-a{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:#c8922a;text-decoration:none;border-bottom:1px solid #7a5618;padding-bottom:2px}
-.label{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:#7a5618;margin-bottom:1rem}
+:root {
+  --black:#09090b; --deep:#111113; --surface:#18181b; --paper:#1c1c1f;
+  --amber:#c8922a; --amberdim:#7a5618;
+  --ice:#7ab3d4; --icedim:#3a6282;
+  --cream:#d4cfc8; --creamdim:#8a8278; --red:#8b1a1a; --redbright:#c0392b;
+  --rule:rgba(200,146,42,0.18); --green:#4a7a55;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--cream);font-family:'Libre Baskerville',Georgia,serif;}
+::-webkit-scrollbar{width:4px;background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--amberdim);}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(9,9,11,0.97);
+  border-bottom:1px solid var(--rule);padding:0.75rem 1.5rem;
+  display:flex;justify-content:space-between;align-items:center;}
+#nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.1em;
+  color:var(--amber);background:none;border:none;cursor:pointer;}
+#nav-toggle{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--creamdim);background:none;
+  border:1px solid var(--rule);padding:0.35rem 0.7rem;cursor:pointer;}
+#nav-menu{display:none;border-top:1px solid rgba(200,146,42,0.12);padding:0.75rem 1.5rem;
+  flex-wrap:wrap;gap:0.4rem;background:rgba(9,9,11,0.99);}
+#nav-menu.open{display:flex;}
+.nav-btn{font-family:'Share Tech Mono',monospace;font-size:0.55rem;letter-spacing:0.18em;
+  text-transform:uppercase;padding:0.3rem 0.7rem;background:none;
+  border:1px solid rgba(200,146,42,0.2);color:var(--creamdim);cursor:pointer;}
+.nav-btn.active{background:rgba(200,146,42,0.12);border-color:var(--amber);color:var(--amber);}
+
+/* PAGES */
+.page{display:none;padding-top:4rem;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;position:relative;overflow:hidden;padding:2rem;}
+.hero-blinds{position:absolute;inset:0;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,0.88) 0px,rgba(0,0,0,0.88) 18px,rgba(20,20,24,0.15) 18px,rgba(20,20,24,0.15) 22px);}
+.hero-vignette{position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 20%,rgba(0,0,0,0.82) 70%,rgba(0,0,0,0.97) 100%);}
+.hero-content{position:relative;z-index:2;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,14vw,8.5rem);
+  letter-spacing:0.05em;line-height:0.88;color:var(--cream);
+  text-shadow:0 0 60px rgba(122,179,212,0.08),2px 2px 0 rgba(0,0,0,0.9);}
+.hero-title .ice{color:var(--ice);}
+.hero-rule{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--ice),transparent);margin:1.5rem auto;}
+.hero-sub{font-family:Georgia,serif;font-size:clamp(0.85rem,2vw,1.05rem);color:var(--creamdim);max-width:480px;line-height:1.8;margin:0 auto 1.5rem;}
+
+/* SECTIONS */
+section{padding:3.5rem 2rem;border-top:1px solid var(--rule);}
+.inner{max-width:940px;margin:0 auto;}
+.deep{background:var(--deep);}
+
+/* TYPOGRAPHY */
+.label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.35em;
+  color:var(--ice);text-transform:uppercase;display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;}
+.label::after{content:'';flex:1;height:1px;background:rgba(122,179,212,0.2);}
+.label.amber{color:var(--amber);}
+.label.amber::after{background:var(--rule);}
+h2.section-head{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,2.8rem);
+  letter-spacing:0.05em;line-height:1;color:var(--cream);margin-bottom:1rem;}
+h2.section-head .ice{color:var(--ice);}
+h2.section-head .amber{color:var(--amber);}
+h3.sub-head{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.04em;
+  color:var(--cream);margin-bottom:0.6rem;line-height:1;}
+.mono{font-family:'Share Tech Mono',monospace;font-size:0.63rem;letter-spacing:0.18em;
+  color:var(--icedim);text-transform:uppercase;}
+.mono.sm{font-size:0.57rem;}
+.mono.amber{color:var(--amberdim);}
+.mono.ice{color:var(--ice);}
+.mono.red{color:var(--redbright);}
+.mono.block{display:block;margin-bottom:0.4rem;}
+p.body{font-family:Georgia,serif;font-size:0.92rem;line-height:1.85;color:var(--creamdim);margin-bottom:1rem;}
+p.body.sm{font-size:0.82rem;}
+p.body.italic{font-style:italic;}
+p.body.light{color:var(--cream);}
+
+/* LAYOUT */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:1.5rem;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem;}
+.grid-sidebar{display:grid;grid-template-columns:1fr 280px;gap:3rem;margin-top:1.5rem;}
+@media(max-width:768px){.grid2,.grid3,.grid-sidebar{grid-template-columns:1fr;gap:1.5rem;}}
+
+/* COMPONENTS */
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--icedim),transparent);}
+.hr.amber{background:linear-gradient(90deg,transparent,var(--amberdim),transparent);}
+
+.badge{font-family:'Share Tech Mono',monospace;font-size:0.57rem;letter-spacing:0.25em;
+  text-transform:uppercase;padding:0.2rem 0.55rem;border:1px solid;display:inline-block;}
+.badge.convicted{color:var(--redbright);border-color:var(--red);}
+.badge.suspect{color:var(--amber);border-color:var(--amberdim);}
+.badge.cleared{color:var(--creamdim);border-color:#444;}
+.badge.open{color:var(--ice);border-color:var(--icedim);}
+.badge.disputed{color:var(--amber);border-color:var(--amberdim);}
+
+.quote{background:var(--paper);border-left:3px solid var(--ice);
+  padding:1.8rem 1.8rem 1.8rem 2.2rem;font-family:Georgia,serif;
+  font-size:0.93rem;line-height:1.85;color:var(--cream);position:relative;margin-bottom:1rem;}
+.quote.amber{border-left-color:var(--amber);}
+.quote::before{content:'"';font-family:serif;font-size:5rem;color:var(--ice);
+  opacity:0.1;position:absolute;top:-0.5rem;left:0.7rem;line-height:1;}
+.quote .attr{font-family:'Share Tech Mono',monospace;font-size:0.57rem;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--icedim);margin-top:0.8rem;display:block;}
+
+.infobox{background:var(--paper);padding:1.4rem;border-top:2px solid var(--ice);margin-bottom:1rem;}
+.infobox.amber{border-top-color:var(--amber);}
+.infobox.red{border-top-color:var(--redbright);}
+.infobox-title{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--ice);margin-bottom:0.7rem;display:block;}
+.infobox.amber .infobox-title{color:var(--amber);}
+.infobox.red .infobox-title{color:var(--redbright);}
+
+.fact-row{display:flex;gap:1rem;margin-bottom:0.65rem;border-bottom:1px solid var(--rule);
+  padding-bottom:0.65rem;align-items:baseline;}
+.fact-label{font-family:'Share Tech Mono',monospace;font-size:0.57rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--icedim);white-space:nowrap;min-width:140px;flex-shrink:0;}
+.fact-value{font-family:Georgia,serif;font-size:0.83rem;color:var(--creamdim);}
+
+.bullet-list{margin-bottom:0.5rem;}
+.bullet-item{display:flex;gap:0.6rem;margin-bottom:0.5rem;align-items:flex-start;}
+.bullet-item .dot{color:var(--ice);font-size:0.65rem;margin-top:0.13rem;flex-shrink:0;}
+.bullet-item .dot.red{color:var(--redbright);}
+.bullet-item .dot.amber{color:var(--amber);}
+.bullet-item p{font-family:Georgia,serif;font-size:0.82rem;line-height:1.85;color:var(--creamdim);margin:0;}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5px;margin-top:1.5rem;}
+.card{background:var(--surface);padding:2rem 1.75rem;cursor:pointer;transition:background 0.25s;
+  border-top:2px solid var(--rule);}
+.card:hover{background:var(--paper);}
+.card.ice-card:hover{border-top-color:var(--ice);}
+.card.amber-card:hover{border-top-color:var(--amber);}
+.card.red-card:hover{border-top-color:var(--redbright);}
+.card-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--ice);opacity:0.12;line-height:1;}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.04em;
+  color:var(--cream);line-height:1.05;margin-bottom:0.7rem;}
+.card-arrow{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--ice);}
+
+/* SUB-NAV */
+.sub-nav{background:var(--surface);border-bottom:1px solid var(--rule);
+  overflow-x:auto;position:sticky;top:52px;z-index:100;display:flex;padding:0 1.5rem;}
+.sub-btn{font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;
+  text-transform:uppercase;padding:0.85rem 1.1rem;background:none;border:none;cursor:pointer;
+  color:var(--creamdim);white-space:nowrap;border-bottom:2px solid transparent;}
+.sub-btn.active{color:var(--ice);border-bottom-color:var(--ice);}
+.sub-btn.amber-sub.active{color:var(--amber);border-bottom-color:var(--amber);}
+
+/* TABS */
+.tab{display:none;}
+.tab.active{display:block;}
+
+/* BACK BUTTON */
+.back-btn{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--ice);background:none;
+  border:1px solid var(--icedim);padding:0.4rem 0.9rem;cursor:pointer;
+  margin-bottom:2rem;display:inline-block;}
+
+/* PAGE HEADER */
+.page-header{background:var(--deep);padding:3rem 2rem 2.5rem;border-bottom:1px solid var(--rule);}
+.page-header-inner{max-width:940px;margin:0 auto;}
+.page-header-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,5.5rem);
+  letter-spacing:0.05em;line-height:0.9;color:var(--cream);margin-bottom:1rem;}
+.page-header-title .ice{color:var(--ice);}
+.page-header-title .amber{color:var(--amber);}
+
+/* TIMELINE */
+.timeline-row{display:grid;grid-template-columns:170px 1fr;gap:1.5rem;
+  margin-bottom:1.5px;padding:1.5rem;}
+.timeline-row.alt{background:var(--paper);}
+.timeline-row:not(.alt){background:var(--surface);}
+.tl-date{font-family:'Share Tech Mono',monospace;font-size:0.57rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--icedim);margin-bottom:0.4rem;}
+.tl-loc{font-family:Georgia,serif;font-size:0.78rem;color:var(--cream);font-style:italic;margin-bottom:0.5rem;}
+@media(max-width:600px){.timeline-row{grid-template-columns:1fr;}}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-family:Georgia,serif;font-size:0.82rem;margin-top:1.5rem;}
+.data-table th{text-align:left;padding:0.6rem 1rem;font-family:'Share Tech Mono',monospace;
+  font-size:0.55rem;letter-spacing:0.2em;color:var(--ice);text-transform:uppercase;
+  border-bottom:1px solid var(--ice);}
+.data-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--rule);}
+.data-table tr:nth-child(odd) td{background:var(--surface);}
+.data-table tr:nth-child(even) td{background:var(--paper);}
+
+/* VERDICT BOX */
+.verdict-box{border:2px solid;padding:1.5rem;margin-top:1.5rem;}
+.verdict-box.guilty{border-color:var(--redbright);background:rgba(139,26,26,0.08);}
+.verdict-box.doubt{border-color:var(--ice);background:rgba(122,179,212,0.06);}
+.verdict-box.open{border-color:var(--amberdim);background:rgba(200,146,42,0.06);}
+.verdict-label{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.06em;margin-bottom:0.5rem;}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.45;}
 </style>
 </head>
 <body>
-<div class="label">Deep Dive · In Development</div>
-<h1>The McStay Family</h1>
-<p>The 2010 disappearance and 2013 discovery of the McStay family in the Mojave Desert. Charles Merritt. The trial. What the evidence says. Coming soon.</p>
-<a href="/">← Return to Cold Case Files</a>
+
+<nav id="nav">
+  <button id="nav-logo" onclick="showPage('hub')">✕ THE McSTAY FILES</button>
+  <button id="nav-toggle" onclick="toggleNav()">Sections ↓</button>
+</nav>
+<div id="nav-menu">
+  <button class="nav-btn" id="nav-hub" onclick="showPage('hub')">Overview</button>
+  <button class="nav-btn" id="nav-family" onclick="showPage('family')">The Family</button>
+  <button class="nav-btn" id="nav-disappearance" onclick="showPage('disappearance')">The Disappearance</button>
+  <button class="nav-btn" id="nav-summer" onclick="showPage('summer')">Summer McStay</button>
+  <button class="nav-btn" id="nav-suspects" onclick="showPage('suspects')">Suspect Matrix</button>
+  <button class="nav-btn" id="nav-merritt" onclick="showPage('merritt')">Chase Merritt</button>
+  <button class="nav-btn" id="nav-kavanaugh" onclick="showPage('kavanaugh')">Dan Kavanaugh</button>
+  <button class="nav-btn" id="nav-exboyfriend" onclick="showPage('exboyfriend')">The Ex-Boyfriend</button>
+  <button class="nav-btn" id="nav-gravesite" onclick="showPage('gravesite')">The Gravesite</button>
+  <button class="nav-btn" id="nav-digitalfail" onclick="showPage('digitalfail')">Digital Forensics</button>
+  <button class="nav-btn" id="nav-finances" onclick="showPage('finances')">Financial Reality</button>
+  <button class="nav-btn" id="nav-ramos" onclick="showPage('ramos')">Ramos & Jurisdiction</button>
+  <button class="nav-btn" id="nav-rother" onclick="showPage('rother')">Down to the Bone</button>
+  <button class="nav-btn" id="nav-verdict" onclick="showPage('verdict')">Open Verdict</button>
+</div>
+
+
+<!-- ═══ HUB PAGE ═══ -->
+<div id="page-hub" class="page active">
+  <div class="hero">
+    <div class="hero-blinds"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+      <div class="mono sm ice block" style="margin-bottom:1rem;">Fallbrook, California · February 4, 2010 · Open Case</div>
+      <div class="hero-title">The<br/><span class="ice">McStay</span><br/>Files</div>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">A family of four vanished from a quiet suburb and ended up in shallow desert graves. A man sits on death row. The conviction may be wrong.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-top:1rem;">
+        <span class="badge convicted" style="display:inline-block;">Chase Merritt — Convicted 2019</span>
+        <span class="badge open" style="display:inline-block;">Conviction Disputed</span>
+        <span class="badge suspect" style="display:inline-block;">Dan Kavanaugh — Uninvestigated</span>
+      </div>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <section class="deep">
+    <div class="inner">
+      <div class="label amber">Editorial Position</div>
+      <h2 class="section-head">This Is an <span class="amber">Open Case</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">In 2019, Charles "Chase" Merritt was convicted of four counts of first-degree murder and sentenced to death for the killing of Joseph McStay, his wife Summer, and their sons Gianni and Joseph Jr. The prosecution's case was entirely circumstantial. There was no blood in the house where the murders allegedly took place. The primary forensic investigator admitted his digital analysis was "compartmentalized." The District Attorney who built the case has since been suspended by the State Bar of California for destroying evidence in another high-profile prosecution.</p>
+          <p class="body">This archive treats the McStay case as an open investigation. Merritt may be guilty. He may also be a convenient scapegoat for a crime that was far more complex, and possibly far more dangerous, than a dispute over a $21,000 bookkeeping discrepancy.</p>
+          <p class="body">We examine the full suspect matrix, the forensic failures, the financial questions that were never asked, and the political ambitions that shaped the prosecution. We do not accept the verdict as the final word. The McStay family deserves better than that.</p>
+        </div>
+        <div>
+          <div class="infobox">
+            <span class="infobox-title">Case Summary</span>
+            <div class="fact-row"><span class="fact-label">Victims</span><span class="fact-value">Joseph McStay · Summer McStay · Gianni (4) · Joseph Jr. (3)</span></div>
+            <div class="fact-row"><span class="fact-label">Disappeared</span><span class="fact-value">February 4, 2010 — Fallbrook, California</span></div>
+            <div class="fact-row"><span class="fact-label">Remains found</span><span class="fact-value">November 2013 — Mojave Desert, near Victorville</span></div>
+            <div class="fact-row"><span class="fact-label">Convicted</span><span class="fact-value">Charles "Chase" Merritt — 2019, death sentence</span></div>
+            <div class="fact-row"><span class="fact-label">Evidence type</span><span class="fact-value">Entirely circumstantial — no blood at alleged crime scene</span></div>
+            <div class="fact-row"><span class="fact-label">DA misconduct</span><span class="fact-value">Mike Ramos — 2025 State Bar suspension for evidence destruction</span></div>
+            <div class="fact-row"><span class="fact-label">2025 book</span><span class="fact-value">Caitlin Rother, "Down to the Bone" — questions the conviction</span></div>
+            <div class="fact-row"><span class="fact-label">Archive verdict</span><span class="fact-value">Open — conviction disputed, alternative suspects uninvestigated</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="hr"></div>
+  <section>
+    <div class="inner">
+      <div class="label amber">Navigate the Investigation</div>
+      <h2 class="section-head">Archive Sections</h2>
+      <div class="card-grid">
+        <div class="card ice-card" onclick="showPage('family')">
+          <div class="card-num">01</div>
+          <div class="mono sm block" style="color:var(--ice);margin-bottom:0.5rem;">Who Were They</div>
+          <div class="card-title">The Family</div>
+          <p class="body sm">Joseph, Summer, Gianni, and Joseph Jr. McStay — who they were, how they lived, and what the state of their home told investigators about the night they vanished.</p>
+          <div class="card-arrow" style="color:var(--ice);">Open section →</div>
+        </div>
+        <div class="card ice-card" onclick="showPage('disappearance')">
+          <div class="card-num">02</div>
+          <div class="mono sm block" style="color:var(--ice);margin-bottom:0.5rem;">February 4, 2010</div>
+          <div class="card-title">The Disappearance</div>
+          <p class="body sm">Rotting eggs. Popcorn on the couch. Dogs left outside. An abandoned car at the Mexican border. A grainy surveillance video. Three years of a wrong theory.</p>
+          <div class="card-arrow" style="color:var(--ice);">Open section →</div>
+        </div>
+        <div class="card amber-card" onclick="showPage('summer')">
+          <div class="card-num">03</div>
+          <div class="mono sm block" style="color:var(--amber);margin-bottom:0.5rem;">The Deep Dive</div>
+          <div class="card-title">Summer McStay</div>
+          <p class="body sm">Virginia Lisa Aranda. Summer Martelli. Summer McStay. A woman with a fluid identity, a mysterious past, and a habit of becoming someone new. What her history actually means for this case.</p>
+          <div class="card-arrow" style="color:var(--amber);">Open section →</div>
+        </div>
+        <div class="card amber-card" onclick="showPage('suspects')">
+          <div class="card-num">04</div>
+          <div class="mono sm block" style="color:var(--amber);margin-bottom:0.5rem;">All Persons of Interest</div>
+          <div class="card-title">The Suspect Matrix</div>
+          <p class="body sm">Chase Merritt. Dan Kavanaugh. The unnamed ex-boyfriend. Michael McStay. A complete evaluation of every major person of interest and the evidence for and against each.</p>
+          <div class="card-arrow" style="color:var(--amber);">Open section →</div>
+        </div>
+        <div class="card red-card" onclick="showPage('merritt')">
+          <div class="card-num">05</div>
+          <div class="mono sm block" style="color:var(--redbright);margin-bottom:0.5rem;">The Convicted Man</div>
+          <div class="card-title">Chase Merritt</div>
+          <p class="body sm">DNA on a steering wheel. Cell phone pings. QuickBooks entries. A death sentence. And a motive so thin it barely supports the weight of the charge. A full examination of the case for and against the conviction.</p>
+          <div class="card-arrow" style="color:var(--redbright);">Open section →</div>
+        </div>
+        <div class="card amber-card" onclick="showPage('kavanaugh')">
+          <div class="card-num">06</div>
+          <div class="mono sm block" style="color:var(--amber);margin-bottom:0.5rem;">The Ignored Suspect</div>
+          <div class="card-title">Dan Kavanaugh</div>
+          <p class="body sm">He had full digital access to the business. He drained the accounts after the family vanished. He ducked a subpoena. He was reportedly in Hawaii — but digital alibis can be faked. The suspect Caitlin Rother says "got away with murder."</p>
+          <div class="card-arrow" style="color:var(--amber);">Open section →</div>
+        </div>
+        <div class="card ice-card" onclick="showPage('gravesite')">
+          <div class="card-num">07</div>
+          <div class="mono sm block" style="color:var(--ice);margin-bottom:0.5rem;">Physical Impossibility</div>
+          <div class="card-title">The Gravesite</div>
+          <p class="body sm">Two graves in desert hardpan. 50 yards from Interstate 15. Three tons of compacted earth. A 52-year-old overweight smoker. The physics of the burial site may be the strongest evidence against a lone killer.</p>
+          <div class="card-arrow" style="color:var(--ice);">Open section →</div>
+        </div>
+        <div class="card ice-card" onclick="showPage('digitalfail')">
+          <div class="card-num">08</div>
+          <div class="mono sm block" style="color:var(--ice);margin-bottom:0.5rem;">The Botched Investigation</div>
+          <div class="card-title">Digital Forensics Failure</div>
+          <p class="body sm">The family cleaned the house with bleach. Michael McStay removed a laptop. The FBI and Sheriff's reports were never cross-referenced. The analysis was "compartmentalized." The investigation looked for intent and completely missed method.</p>
+          <div class="card-arrow" style="color:var(--ice);">Open section →</div>
+        </div>
+        <div class="card amber-card" onclick="showPage('finances')">
+          <div class="card-num">09</div>
+          <div class="mono sm block" style="color:var(--amber);margin-bottom:0.5rem;">$100,000 Left Untouched</div>
+          <div class="card-title">Financial Reality</div>
+          <p class="body sm">People fleeing to Mexico do not leave six figures in accessible bank accounts. The income was never audited for its sources. And the motive for the alleged murder — $21,000 — was less than what Joseph had already loaned Merritt.</p>
+          <div class="card-arrow" style="color:var(--amber);">Open section →</div>
+        </div>
+        <div class="card red-card" onclick="showPage('ramos')">
+          <div class="card-num">10</div>
+          <div class="mono sm block" style="color:var(--redbright);margin-bottom:0.5rem;">The Political Prosecution</div>
+          <div class="card-title">Ramos & Jurisdiction</div>
+          <p class="body sm">San Diego County had the case and botched it. San Bernardino took it because the bodies were found there — and because Mike Ramos, eyeing the Attorney General's office, needed a national media win. He later lost his law license for destroying evidence.</p>
+          <div class="card-arrow" style="color:var(--redbright);">Open section →</div>
+        </div>
+        <div class="card ice-card" onclick="showPage('rother')">
+          <div class="card-num">11</div>
+          <div class="mono sm block" style="color:var(--ice);margin-bottom:0.5rem;">Caitlin Rother, 2025</div>
+          <div class="card-title">Down to the Bone</div>
+          <p class="body sm">An investigative journalist goes back through everything. She finds the logical gaps, the ignored suspect, the defiance of physics, and asks whether justice was actually served. Published June 2025.</p>
+          <div class="card-arrow" style="color:var(--ice);">Open section →</div>
+        </div>
+        <div class="card amber-card" onclick="showPage('verdict')">
+          <div class="card-num">12</div>
+          <div class="mono sm block" style="color:var(--amber);margin-bottom:0.5rem;">Where the Evidence Points</div>
+          <div class="card-title">Open Verdict</div>
+          <p class="body sm">The archive's full editorial position. Not a verdict. An honest accounting of what the evidence says, what was never investigated, and why the conviction of Chase Merritt should not be the last word on this case.</p>
+          <div class="card-arrow" style="color:var(--amber);">Open section →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="hr amber"></div>
+  <section class="deep">
+    <div class="inner">
+      <div class="label amber">Disclaimer</div>
+      <p class="body italic">All analysis on this site represents the views of this archive's researcher. Charles Merritt was convicted in a court of law in 2019. All other persons of interest discussed here are named for research purposes only. No living person is accused of any crime. This is research and opinion.</p>
+    </div>
+  </section>
+</div>
+
+<div id="page-family" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <div class="mono sm ice block">The Victims · Fallbrook, California</div>
+    <div class="page-header-title">The <span class="ice">McStay</span> Family</div>
+    <p class="body" style="max-width:680px;margin-top:0.5rem;">Four people whose lives were reduced to evidence. Before that, they were real.</p>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The People</div>
+    <h2 class="section-head">Who They <span class="amber">Were</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body"><strong style="color:var(--cream);">Joseph McStay</strong> was a designer and entrepreneur. He founded Earth Inspired Products (EIP), a company that created and sold custom high-end indoor water features — large, hollow, architecturally dramatic pieces for commercial spaces, restaurants, dental offices, and wealthy residential clients. He was the center of gravity for the operation: the salesman, the designer, the relationship manager. He was by most accounts warm, generous, and financially trusting to a fault — the kind of man who would loan a struggling friend $14,000 without requiring paperwork.</p>
+        <p class="body"><strong style="color:var(--cream);">Summer McStay</strong> (born Virginia Lisa Aranda, 1966, East Los Angeles) was the family's gatekeeper. She managed the home, was deeply involved in the business finances, and was aggressively renovating their recently purchased Fallbrook house into something that matched her vision of a perfect domestic life. She was, by all friend and family accounts, a devoted and fiercely protective mother. She was also a woman with a complex, layered identity — a history of name changes, an undisclosed age, and a past she kept carefully private even from her husband. She is covered in depth in this archive's dedicated Summer section.</p>
+        <p class="body"><strong style="color:var(--cream);">Gianni McStay</strong> was four years old. <strong style="color:var(--cream);">Joseph McStay Jr.</strong> was three. They were the reason Summer left rotting eggs on the counter and popcorn on the couch when she walked out the door on the night of February 4, 2010. She was not packing for Mexico. She was rushing.</p>
+      </div>
+      <div>
+        <div class="infobox">
+          <span class="infobox-title">The Family</span>
+          <div class="fact-row"><span class="fact-label">Joseph McStay</span><span class="fact-value">Entrepreneur, Earth Inspired Products — designer, sales, relationships</span></div>
+          <div class="fact-row"><span class="fact-label">Summer McStay</span><span class="fact-value">Born Virginia Lisa Aranda, 1966 — real estate agent, business gatekeeper, renovating Fallbrook home</span></div>
+          <div class="fact-row"><span class="fact-label">Gianni McStay</span><span class="fact-value">Age 4 at time of disappearance</span></div>
+          <div class="fact-row"><span class="fact-label">Joseph Jr.</span><span class="fact-value">Age 3 at time of disappearance</span></div>
+          <div class="fact-row"><span class="fact-label">Home</span><span class="fact-value">Fallbrook, California — recently purchased fixer-upper, active renovation underway</span></div>
+          <div class="fact-row"><span class="fact-label">Vehicle</span><span class="fact-value">Isuzu Trooper — found February 8 at San Ysidro border parking lot</span></div>
+        </div>
+        <div class="infobox amber" style="margin-top:1rem;">
+          <span class="infobox-title">The State of the Home</span>
+          <p class="body sm" style="margin:0 0 0.5rem;">The "interrupted life" at the Fallbrook home is the single most important physical fact in the case. Rotting eggs on the counter. An open bowl of popcorn in the living room. The family's dogs left outside without a caregiver.</p>
+          <p class="body sm" style="margin:0;">Summer McStay was by every account a meticulous mother and homemaker aggressively renovating that house room by room. She did not walk to Mexico. She ran out of her own front door in response to something, and she did not have time to do anything first.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-disappearance" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <span class="badge open">Open Investigation</span>
+    <div style="margin-top:0.8rem;">
+      <div class="mono sm ice block">February 4, 2010 · Fallbrook, California</div>
+      <div class="page-header-title">The <span class="ice">Disappearance</span></div>
+      <p class="body" style="max-width:680px;margin-top:0.5rem;">What happened on February 4, 2010. What investigators found. What they got wrong for three years.</p>
+    </div>
+  </div></div>
+  <div class="sub-nav">
+    <button class="sub-btn active" onclick="showTab('disappearance','timeline')">Timeline</button>
+    <button class="sub-btn" onclick="showTab('disappearance','border')">The Border Video</button>
+    <button class="sub-btn" onclick="showTab('disappearance','searches')">The Mexico Searches</button>
+    <button class="sub-btn" onclick="showTab('disappearance','discovery')">The Discovery</button>
+  </div>
+
+  <div id="disappearance-timeline" class="tab active">
+    <section class="deep"><div class="inner">
+      <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+      <div class="label amber">The Known Facts</div>
+      <h2 class="section-head">What We <span class="amber">Know</span></h2>
+      <p class="body" style="max-width:720px;margin-bottom:2rem;">Reconstruct the timeline strictly from the documentary record. Not from Graysmith, not from forum speculation, not from the prosecution's theory. From what is in the police reports and from what was physically found.</p>
+      <div class="timeline-row alt" style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">Late 2009–Jan 2010</div><div class="tl-loc">Fallbrook, California</div></div>
+        <div><p class="body sm" style="margin:0;">Mexico web searches found on family computer: 'What documents do children need for traveling to Mexico?' and 'Spanish for beginners.' Prosecution: family planning to flee. Defense: Summer contingency planning, or planted by someone with access to the machine.</p></div>
+      </div>
+      <div class="timeline-row " style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">February 1, 2010</div><div class="tl-loc">Online — QuickBooks</div></div>
+        <div><p class="body sm" style="margin:0;">Chase Merritt's login ID used to access Joseph's QuickBooks — added himself as a vendor and backdated checks totaling approximately $21,000. Prosecution: premeditated theft before the murder. Defense: legitimate backdated payouts for completed fountain work.</p></div>
+      </div>
+      <div class="timeline-row alt" style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">February 4, 2010</div><div class="tl-loc">Fallbrook home</div></div>
+        <div><p class="body sm" style="margin:0;">The family is last confirmed alive. The home is later found in 'interrupted life' condition — rotting eggs, popcorn on the couch, dogs outside without care. No sign of a struggle. No blood. No physical evidence of violence of any kind.</p></div>
+      </div>
+      <div class="timeline-row " style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">February 4, 2010 (evening)</div><div class="tl-loc">Unknown</div></div>
+        <div><p class="body sm" style="margin:0;">Merritt and Joseph met at a Chick-fil-A in Rancho Cucamonga to discuss business. This is the last confirmed sighting of Joseph McStay. After the meeting, Joseph returned home. What happened next is the central question of the case.</p></div>
+      </div>
+      <div class="timeline-row alt" style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">February 6, 2010</div><div class="tl-loc">Mojave Desert / Victorville area</div></div>
+        <div><p class="body sm" style="margin:0;">Merritt's cell phone pings off towers in the Victorville/Mojave area — the region of the eventual gravesites. NOTE: 2010 CSLI data = tower sector coverage, not GPS pinpoints. Desert towers cover wedge-shaped areas of hundreds of square miles. Merritt regularly traveled this route for work.</p></div>
+      </div>
+      <div class="timeline-row " style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">February 8, 2010</div><div class="tl-loc">San Ysidro, California</div></div>
+        <div><p class="body sm" style="margin:0;">The family's Isuzu Trooper is found abandoned in a parking lot at San Ysidro, steps from the Mexican border. Merritt's DNA is later found on the steering wheel and gearshift. Merritt claimed he drove the vehicle frequently for business purposes.</p></div>
+      </div>
+      <div class="timeline-row alt" style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">February 8, 2010</div><div class="tl-loc">Mexico border crossing</div></div>
+        <div><p class="body sm" style="margin:0;">Grainy surveillance footage from the border crossing shows what appears to be a family of four walking into Mexico. This footage drives the 'voluntary flight' theory for three years. The identity of the people in the footage is never definitively confirmed.</p></div>
+      </div>
+      <div class="timeline-row " style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">February 2010–November 2013</div><div class="tl-loc">San Diego County</div></div>
+        <div><p class="body sm" style="margin:0;">San Diego Sheriff's Department operates under the Voluntary Flight Theory. Digital forensics are conducted with a narrow mandate: find Mexico evidence. No comprehensive forensic imaging of devices. No router log analysis. No cross-agency data sharing.</p></div>
+      </div>
+      <div class="timeline-row alt" style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">November 2013</div><div class="tl-loc">Mojave Desert, near Victorville</div></div>
+        <div><p class="body sm" style="margin:0;">A motorcyclist discovers human remains in two shallow graves approximately 50 yards off a dirt road near Quarry Road, north of Stoddard Wells Road — within sight and earshot of Interstate 15. The family is identified. The case becomes a homicide.</p></div>
+      </div>
+      <div class="timeline-row " style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">2013–2019</div><div class="tl-loc">San Bernardino County</div></div>
+        <div><p class="body sm" style="margin:0;">San Bernardino County DA Mike Ramos takes the case. Chase Merritt is arrested in 2014. Trial proceeds in San Bernardino despite the alleged murder having occurred in San Diego County.</p></div>
+      </div>
+      <div class="timeline-row alt" style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">2019</div><div class="tl-loc">San Bernardino County Court</div></div>
+        <div><p class="body sm" style="margin:0;">Chase Merritt convicted on four counts of first-degree murder. Sentenced to death.</p></div>
+      </div>
+      <div class="timeline-row " style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">June 2025</div><div class="tl-loc">Publication</div></div>
+        <div><p class="body sm" style="margin:0;">Caitlin Rother publishes Down to the Bone, directly questioning the conviction and naming Dan Kavanaugh as a suspect who 'may have gotten away with murder.'</p></div>
+      </div>
+      <div class="timeline-row alt" style="border-left:3px solid var(--icedim);">
+        <div><div class="tl-date">Mid-2025</div><div class="tl-loc">California State Bar</div></div>
+        <div><p class="body sm" style="margin:0;">Mike Ramos agrees to six-month law license suspension for 'grossly negligent misconduct' involving evidence destruction in the 'Colonies' corruption case. Validates defense claims of prosecutorial bias.</p></div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="disappearance-border" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">The Red Herring</div>
+      <h2 class="section-head">The San Ysidro <span class="amber">Border Video</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">The border surveillance footage from February 8, 2010 is the pivot point of the entire case — and one of the most consequential pieces of bad evidence in modern California crime history. The footage shows what appears to be a family of four — two adults and two small children — walking into Mexico at the San Ysidro crossing.</p>
+          <p class="body">The footage is grainy. The family is not definitively identified. The San Diego County Sheriff's Department, already predisposed to a "voluntary flight" interpretation because of the abandoned car at the border, saw the McStays in that footage and essentially stopped investigating a potential homicide for three years.</p>
+          <p class="body">If the family was already dead — killed on or shortly after February 4th — then someone drove the Isuzu Trooper to San Ysidro between the 4th and the 8th and either staged the border crossing themselves or arranged for others to walk through at the right time. This requires premeditation, coordination, and a killer who understood that the border footage would buy them years.</p>
+          <p class="body">The four-day gap between the disappearance and the car being found is itself significant. If Merritt drove the car to the border, why wait four days? If someone else drove it, who? And who are the people in that footage?</p>
+        </div>
+        <div>
+          <div class="infobox red">
+            <span class="infobox-title">The Border Video — Key Questions</span>
+            <div class="fact-row"><span class="fact-label">Date found</span><span class="fact-value">February 8, 2010 — four days after disappearance</span></div>
+            <div class="fact-row"><span class="fact-label">Footage quality</span><span class="fact-value">Grainy — family never definitively identified</span></div>
+            <div class="fact-row"><span class="fact-label">Impact</span><span class="fact-value">Drove "voluntary flight" theory for three years; case went cold</span></div>
+            <div class="fact-row"><span class="fact-label">DNA in car</span><span class="fact-value">Merritt's DNA on steering wheel and gearshift</span></div>
+            <div class="fact-row"><span class="fact-label">Merritt explanation</span><span class="fact-value">Drove vehicle frequently for work — transfer DNA</span></div>
+            <div class="fact-row"><span class="fact-label">4-day gap</span><span class="fact-value">Why did the Trooper sit somewhere for four days before appearing at the border?</span></div>
+          </div>
+          <div class="quote amber" style="margin-top:1rem;">"The border crossing video is a masterclass in how confirmation bias can stall an investigation. Because the car was found at the border, investigators wanted to see the McStays in that footage."<span class="attr">This archive's analysis</span></div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="disappearance-searches" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">The Digital Trail</div>
+      <h2 class="section-head">The Mexico <span class="amber">Searches</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">Between late 2009 and January 2010, someone using the McStay family's home computer performed specific searches: "What documents do children need for traveling to Mexico?" and "Spanish for beginners." These searches became central to the prosecution's voluntary flight narrative and to the border crossing theory.</p>
+          <p class="body">Three interpretations compete:</p>
+          <div style="border-left:3px solid var(--ice);padding-left:1.2rem;margin:1.2rem 0;">
+            <h3 class="sub-head" style="color:var(--ice);font-size:1.1rem;">Theory A: Genuine Travel Planning</h3>
+            <p class="body sm">Summer was genuinely researching a trip or potential relocation to Mexico. She was already somewhat familiar with Mexican culture (despite, or perhaps because of, her Aranda heritage). The searches reflect real intent.
+            <br/><br/>Problem: People planning a Mexico trip don't leave $100,000 in their bank accounts, their dogs outside, and rotting food on the counter.</p>
+          </div>
+          <div style="border-left:3px solid var(--amber);padding-left:1.2rem;margin:1.2rem 0;">
+            <h3 class="sub-head" style="color:var(--amber);font-size:1.1rem;">Theory B: Emergency Contingency Planning</h3>
+            <p class="body sm">Summer, sensing some threat or pressure — financial, personal, or organized — was quietly researching an escape route. Not a vacation. A plan B that she hoped she would never need. The searches are real but the intent was defensive, not planned.</p>
+          </div>
+          <div style="border-left:3px solid var(--redbright);padding-left:1.2rem;margin:1.2rem 0;">
+            <h3 class="sub-head" style="color:var(--redbright);font-size:1.1rem;">Theory C: Planted Evidence</h3>
+            <p class="body sm">Someone with physical access to the machine injected false browser history entries into the SQLite database used by the browser. In 2010, this was technically achievable with local machine access. The digital forensics investigation never verified whether the entries were made by a human session or injected programmatically. No router logs were checked for external sessions.</p>
+          </div>
+        </div>
+        <div>
+          <div class="infobox">
+            <span class="infobox-title">Digital Forensics Context</span>
+            <div class="fact-row"><span class="fact-label">Searches found on</span><span class="fact-value">eMachine desktop (primary); HP laptop analysis limited</span></div>
+            <div class="fact-row"><span class="fact-label">Forensic scope</span><span class="fact-value">Narrow — "find Mexico evidence" mandate, not full forensic image</span></div>
+            <div class="fact-row"><span class="fact-label">Chain of custody</span><span class="fact-value">Compromised — mother and Michael McStay cleaned home with bleach; Michael removed laptop before forensic sweep</span></div>
+            <div class="fact-row"><span class="fact-label">Remote access check</span><span class="fact-value">Never performed — no router log analysis, no RDP/VNC session verification</span></div>
+            <div class="fact-row"><span class="fact-label">Kavanaugh access</span><span class="fact-value">Managed servers, domains, and business digital infrastructure — had plausible remote access</span></div>
+          </div>
+          <p class="body sm italic" style="margin-top:1rem;">If Chase Merritt is the killer, he is described by the prosecution as a "pencil and paper" builder who struggled with the tech side of the business. Injecting browser history would require the kind of digital knowledge Merritt demonstrably lacked. If the searches were planted, the planter needed local or remote access to the machine and the technical ability to modify browser database files — a profile that fits Kavanaugh far better than Merritt.</p>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="disappearance-discovery" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">November 2013</div>
+      <h2 class="section-head">The <span class="amber">Discovery</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">In November 2013, a motorcyclist riding off-road near Victorville, California, found what appeared to be human remains scattered in the desert. The bones had been disturbed by animals. Investigators followed the trail to two shallow graves approximately 20 feet apart, located about 50 yards off a dirt road near Quarry Road, north of Stoddard Wells Road.</p>
+          <p class="body">The graves were within sight and earshot of Interstate 15 — the primary artery between Southern California and Las Vegas, running traffic 24 hours a day. A 3-pound sledgehammer was found with the remains. Forensic identification confirmed all four McStay family members.</p>
+          <p class="body">The discovery of the bodies invalidated the voluntary flight theory immediately. No one walks to Mexico voluntarily and ends up in a shallow grave in the Mojave Desert. The case became a homicide investigation — three years late, with a contaminated crime scene, a broken chain of custody on the digital evidence, and a trail that was already cold.</p>
+          <p class="body">The jurisdiction question immediately arose: the alleged crime scene was in Fallbrook, San Diego County. The bodies were found near Victorville, San Bernardino County. California law allowed prosecution where bodies were found if the murder location couldn't be definitively established — and San Bernardino County's ambitious District Attorney was ready to take it.</p>
+        </div>
+        <div>
+          <div class="infobox red">
+            <span class="infobox-title">The Gravesite — Key Facts</span>
+            <div class="fact-row"><span class="fact-label">Location</span><span class="fact-value">Near Quarry Road, north of Stoddard Wells Road, Victorville area</span></div>
+            <div class="fact-row"><span class="fact-label">Highway visibility</span><span class="fact-value">~50 yards from I-15 — visible to passing headlights, audible traffic</span></div>
+            <div class="fact-row"><span class="fact-label">Grave depth</span><span class="fact-value">~2 feet — two graves ~20 feet apart</span></div>
+            <div class="fact-row"><span class="fact-label">Soil type</span><span class="fact-value">Desert hardpan / caliche — requires pickaxe, not a standard shovel</span></div>
+            <div class="fact-row"><span class="fact-label">Murder weapon</span><span class="fact-value">3-pound sledgehammer found in graves</span></div>
+            <div class="fact-row"><span class="fact-label">Discovery</span><span class="fact-value">November 2013 — motorcyclist found scattered remains, animals had disturbed the site</span></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+</div>
+
+<div id="page-summer" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <div class="mono sm ice block">Victim Profile · Identity Analysis</div>
+    <div class="page-header-title">Summer <span class="ice">McStay</span></div>
+    <p class="body" style="max-width:680px;margin-top:0.5rem;">Born Virginia Lisa Aranda. Known as Summer Martelli. Died as Summer McStay. A woman who was comfortable becoming someone new — and what that means for this case.</p>
+  </div></div>
+  <div class="sub-nav">
+    <button class="sub-btn active" onclick="showTab('summer','identity')">Identity History</button>
+    <button class="sub-btn" onclick="showTab('summer','mamabear')">The "Mama Bear"</button>
+    <button class="sub-btn" onclick="showTab('summer','darkside')">The "Dark Side"</button>
+    <button class="sub-btn" onclick="showTab('summer','forensic')">Forensic Confirmation</button>
+  </div>
+
+  <div id="summer-identity" class="tab active">
+    <section class="deep"><div class="inner">
+      <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+      <div class="label amber">Who Was She</div>
+      <h2 class="section-head">The Identity <span class="amber">Trail</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">Summer McStay was born Virginia Lisa Aranda in 1966 in East Los Angeles. She did not legally change her name so much as she simply began using a different one. "Summer Martelli" was an identity she assumed sometime in her twenties — not through court decree, but through consistent personal practice. She liked the name Summer. She adopted the surname Martelli because she had an affinity for Italian culture, despite having no Italian heritage. There is no record of anyone named Martelli in her actual lineage.</p>
+          <p class="body">She used this constructed identity for ten to fifteen years before meeting Joseph. She built a professional life as a licensed real estate agent under variants of her names. Her sister Tracy Russell noted that Summer once suggested she might change her name again — to Autumn this time — suggesting the name changes were aesthetic and personal rather than necessarily defensive.</p>
+          <p class="body">She also consistently lied about her age. Born in 1966, she was forty-three years old at the time of the family's disappearance. She told people she was thirty-three. This was a consistent enough fiction that early media reports reflected the ten-year discrepancy before birth records were verified.</p>
+          <p class="body">What does this mean for the investigation? Two competing interpretations. The first is the "eccentric creative" reading: Summer was a woman who viewed identity as something she could curate, like a room she was renovating. The second is the "defensive" reading: identity fluidity is a documented pattern in people involved in check fraud, credit card fraud, and identity theft. In Southern California, that world has historically deep ties to organized crime networks. Neither interpretation is proven. Both must be considered.</p>
+        </div>
+        <div>
+          <div class="infobox">
+            <span class="infobox-title">Known Name Variations</span>
+            <div class="fact-row"><span class="fact-label">Birth name</span><span class="fact-value">Virginia Lisa Aranda (also listed Lisa Virginia Aranda) — born 1966, East Los Angeles</span></div>
+            <div class="fact-row"><span class="fact-label">Assumed identity</span><span class="fact-value">Summer Martelli — NOT a legal name change; used for 10-15 years</span></div>
+            <div class="fact-row"><span class="fact-label">Married name</span><span class="fact-value">Summer McStay</span></div>
+            <div class="fact-row"><span class="fact-label">Professional use</span><span class="fact-value">Summer Martelli and Summer McStay — licensed real estate agent</span></div>
+            <div class="fact-row"><span class="fact-label">Record variants</span><span class="fact-value">Lisa Aranda-Martelli · Lisa Aranda · Lisa Martelli · Summer Aranda-Martelli</span></div>
+            <div class="fact-row"><span class="fact-label">Age discrepancy</span><span class="fact-value">Consistently stated she was 33; was actually 43 — appeared in early media before birth records verified</span></div>
+            <div class="fact-row"><span class="fact-label">Suggested next name</span><span class="fact-value">"Autumn" — per sister Tracy Russell</span></div>
+          </div>
+          <div class="infobox red" style="margin-top:1rem;">
+            <span class="infobox-title">Important Correction</span>
+            <p class="body sm" style="margin:0;">The name "Shannan Kathleen Hogan" has appeared in some online discussions as an alias of Summer McStay. This is false — it does not exist in any official record and should be disregarded entirely. Her verified name history is documented above.</p>
+          </div>
+        </div>
+      </div>
+    </div></section>
+    <div class="hr amber"></div>
+    <section><div class="inner">
+      <div class="label amber">The Interpretive Question</div>
+      <h2 class="section-head">Eccentric or <span class="amber">Defensive?</span></h2>
+      <div class="grid2">
+        <div>
+          <div style="border-top:2px solid var(--ice);padding-top:1.2rem;margin-bottom:1.5rem;">
+            <h3 class="sub-head" style="color:var(--ice);">The Eccentric Reading</h3>
+            <p class="body sm">Summer openly discussed the possibility of changing her name again with her sister. Her choice of "Martelli" for purely aesthetic reasons — she liked how it sounded Italian — is consistent with a creative, identity-fluid personality rather than someone hiding from something specific. Her sister's anecdote about "Autumn" is the strongest evidence for this interpretation.</p>
+          </div>
+          <div style="border-top:2px solid var(--amber);padding-top:1.2rem;">
+            <h3 class="sub-head" style="color:var(--amber);">The Defensive Reading</h3>
+            <p class="body sm">She was reportedly very private about her past even with Joseph. The Mexico web searches could be seen as preparing for yet another "reset." Identity fluidity combined with carefully guarded personal history, age deception, and a cash-heavy business is a recognizable pattern. The organized crime nexus in Southern California — Cartel, Mexican Mafia, street gangs — operates heavily through real estate and cash-based businesses. Earth Inspired Products shipped massive hollow crates internationally. None of this is proven. All of it must be noted.</p>
+          </div>
+        </div>
+        <div>
+          <div class="quote" style="margin-top:0;">
+            "If a suspect like Kavanaugh knew about her sensitivities regarding her name and age, he could have used that information to manipulate her — or to create digital breadcrumbs that made it look like she was the one planning a disappearance."<span class="attr">This archive's analysis</span>
+          </div>
+          <p class="body sm italic" style="margin-top:1rem;">Summer's identity history is a double-edged sword. It made the "voluntary flight" theory highly plausible to investigators in 2010 — here was a woman who had already successfully lived under a self-invented surname for fifteen years. It also made her the perfect posthumous target for Chase Merritt's unpublished manuscript, which tried to frame her as the source of all the family's danger. The archive's position: her identity history is significant context, not evidence of guilt.</p>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="summer-mamabear" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">The Strongest Counter-Evidence</div>
+      <h2 class="section-head">The <span class="amber">Mama Bear</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">Whatever Summer's private history, the evidence of who she was as a mother is unambiguous. Friends and family describe her as fiercely protective, intensely organized, and deeply invested in the Fallbrook home renovation as a project of love for her family. She was aggressively building something. She was not planning to walk away from it.</p>
+          <p class="body">The state of the house on the night of February 4th is not the state of a house someone packed up to leave. The rotting eggs suggest she was preparing dinner and stopped mid-task. The popcorn on the couch suggests the family had been watching something. The dogs were left outside without food or supervision.</p>
+          <p class="body">Summer McStay did not choose to leave that house. She was either lured out under an immediate and credible threat, or she was taken. The "meticulous mother" profile that friends and family consistently described is one of the most powerful pieces of evidence against the voluntary flight theory — and it is almost entirely absent from the prosecution's narrative, which preferred to focus on the Mexico searches.</p>
+        </div>
+        <div>
+          <div class="infobox amber">
+            <span class="infobox-title">The House as Evidence</span>
+            <div class="bullet-list">
+              <div class="bullet-item"><span class="dot amber">◆</span><p>Rotting eggs on the counter — meal preparation interrupted mid-task</p></div>
+              <div class="bullet-item"><span class="dot amber">◆</span><p>Open popcorn bowl in living room — family was in the middle of an evening</p></div>
+              <div class="bullet-item"><span class="dot amber">◆</span><p>Dogs left outside without care — she would never have chosen this</p></div>
+              <div class="bullet-item"><span class="dot amber">◆</span><p>No diaper bag packed — with two toddlers, this does not happen on a voluntary trip</p></div>
+              <div class="bullet-item"><span class="dot amber">◆</span><p>Active renovation underway — she was building a home, not abandoning one</p></div>
+              <div class="bullet-item"><span class="dot amber">◆</span><p>$100,000+ left in bank accounts — people fleeing to Mexico drain their accounts</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="summer-darkside" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">Chase Merritt's Narrative</div>
+      <h2 class="section-head">The <span class="amber">"Dark Side"</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">Before he was formally charged with the murders, Chase Merritt was working on an unpublished manuscript titled <em>Afraid of the Light</em>. The book's central thesis was an extended assassination of Summer McStay's character. Merritt frequently spoke to investigators and the press about Summer having a "dark side" — and the book's most explosive allegation was that Joseph had been feeling sick in the days leading up to the disappearance because he genuinely believed Summer was slowly poisoning him.</p>
+          <p class="body">Merritt even attempted to recruit Patrick McStay, Joseph's father, as a co-author. Patrick "played along" to gather intelligence on what Merritt was doing, and the family confirmed to investigators that Joseph had indeed been complaining of illness — lethargy, stomach issues — in the days before the disappearance.</p>
+          <p class="body">When the bodies were found in 2013, the poisoning theory collapsed immediately. All four family members showed blunt force trauma. Bludgeoning is not the method of a woman who was already slowly poisoning her husband. Merritt had correctly identified that Summer's opaque past and genuine eccentricities made her an easy posthumous target. He built a book-length deflection out of those real, strange facts — and then the physical evidence proved it was fiction.</p>
+        </div>
+        <div>
+          <div class="infobox red">
+            <span class="infobox-title">"Afraid of the Light" — Evaluation</span>
+            <div class="fact-row"><span class="fact-label">Written by</span><span class="fact-value">Chase Merritt — before his arrest, pre-charging</span></div>
+            <div class="fact-row"><span class="fact-label">Central claim</span><span class="fact-value">Joseph was being poisoned by Summer; she was the source of the family's danger</span></div>
+            <div class="fact-row"><span class="fact-label">Recruited</span><span class="fact-value">Patrick McStay (Joseph's father) as co-author — Patrick gathered intelligence while appearing to cooperate</span></div>
+            <div class="fact-row"><span class="fact-label">Joseph's illness</span><span class="fact-value">CONFIRMED — family verified Joseph was lethargic with stomach issues before disappearance</span></div>
+            <div class="fact-row"><span class="fact-label">Poisoning theory</span><span class="fact-value">COLLAPSES upon body discovery — all four victims showed blunt force trauma only</span></div>
+            <div class="fact-row"><span class="fact-label">Archive verdict</span><span class="fact-value">Merritt correctly identified Summer's usable vulnerabilities; fabricated a book-length scapegoat from real eccentricities</span></div>
+          </div>
+          <p class="body sm italic" style="margin-top:1rem;">Joseph's illness could equally reflect natural illness (a stomach bug, severe stress-related ulcers from the chaotic business finances), or — if someone was planning an ambush — a weakening strategy. A large, healthy man is harder to overpower. Merritt may have either caused the illness himself and weaponized it in his manuscript, or he observed a natural illness and fabricated a narrative around it. The archive cannot determine which. Both are possible.</p>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="summer-forensic" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">The Definitive Question</div>
+      <h2 class="section-head">Is It <span class="amber">Definitely Summer?</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">Given Summer's history of identity fluidity, this is a legitimate question to ask: is the body in the grave definitively hers, or did she execute a final disappearance and leave someone else in the ground? This archive asks it not to suggest she did, but to stress-test every assumption.</p>
+          <p class="body">The answer is unambiguous. Yes. It is Summer. The forensic identification is definitive on multiple independent levels.</p>
+        </div>
+        <div>
+          <div class="infobox">
+            <span class="infobox-title">Forensic Identification — Three Independent Confirmations</span>
+            <div class="fact-row"><span class="fact-label">Dental records</span><span class="fact-value">Skull matched definitively to Summer McStay's dental X-rays</span></div>
+            <div class="fact-row"><span class="fact-label">Maternal DNA</span><span class="fact-value">DNA extracted from skeletal marrow is a direct undeniable maternal match to Gianni and Joseph Jr.</span></div>
+            <div class="fact-row"><span class="fact-label">Familial DNA</span><span class="fact-value">Profile matched genetic material provided by Summer's biological family (Aranda)</span></div>
+            <div class="fact-row"><span class="fact-label">Conclusion</span><span class="fact-value">No "final vanishing act" — this is Summer McStay, confirmed on three independent forensic bases</span></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+</div>
+
+<div id="page-suspects" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <span class="badge open">Open Investigation</span>
+    <div style="margin-top:0.8rem;">
+      <div class="mono sm ice block">All Persons of Interest</div>
+      <div class="page-header-title">The Suspect <span class="ice">Matrix</span></div>
+      <p class="body" style="max-width:680px;margin-top:0.5rem;">Every major person of interest, their connection to the family, the case for and against each. The archive does not accept the conviction as having resolved this matrix.</p>
+    </div>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <table class="data-table">
+      <thead><tr><th>Person</th><th>Connection</th><th>Physical Access</th><th>Digital Access</th><th>Known Motive</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--cream);">Chase Merritt</td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">Business partner — built the fountains</td>
+          <td><span class="mono sm ice">High</span> <span style="color:var(--creamdim);font-size:0.75rem;font-style:italic;">— in home regularly, drove vehicles</span></td>
+          <td><span class="mono sm red">Low</span> <span style="color:var(--creamdim);font-size:0.75rem;font-style:italic;">— "pencil and paper" builder</span></td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">Gambling debts, ~$21k allegedly forged</td>
+          <td><span class="badge convicted">Convicted</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--cream);">Dan Kavanaugh</td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">Web/tech associate — website, leads, accounts</td>
+          <td><span class="mono sm amber">Low</span> <span style="color:var(--creamdim);font-size:0.75rem;font-style:italic;">— not a frequent home visitor</span></td>
+          <td><span class="mono sm ice">High</span> <span style="color:var(--creamdim);font-size:0.75rem;font-style:italic;">— servers, domain, QuickBooks, PayPal</span></td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">Seize ongoing revenue stream; eliminate gatekeepers</td>
+          <td><span class="badge suspect">Disputed / Uninvestigated</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--cream);">Summer's Ex-Boyfriend</td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">Former romantic partner — reportedly still obsessed</td>
+          <td><span class="mono sm amber">Unknown</span></td>
+          <td><span class="mono sm amber">Unknown</span></td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">Emotional obsession / rage at family she built with someone else</td>
+          <td><span class="badge open">Named by Defense — Not Investigated</span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--cream);">Michael McStay</td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">Joseph's brother — inherited estate control</td>
+          <td><span class="mono sm amber">Moderate</span> <span style="color:var(--creamdim);font-size:0.75rem;font-style:italic;">— entered home, cleaned with bleach, removed laptop</span></td>
+          <td><span class="mono sm amber">Limited</span></td>
+          <td style="color:var(--creamdim);font-size:0.78rem;">No established motive beyond estate</td>
+          <td><span class="badge cleared">Cleared by Police</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div></section>
+</div>
+
+<div id="page-merritt" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <span class="badge convicted">Convicted 2019 · Death Sentence</span>
+    <div style="margin-top:0.8rem;">
+      <div class="mono sm red block">Primary Suspect · Convicted Killer — Or Is He?</div>
+      <div class="page-header-title">Chase <span style="color:var(--redbright);">Merritt</span></div>
+      <p class="body" style="max-width:680px;margin-top:0.5rem;">The man on death row. The case against him. The case that remains — unanswered.</p>
+    </div>
+  </div></div>
+  <div class="sub-nav">
+    <button class="sub-btn active amber-sub" onclick="showTab('merritt','case')">The Case Against</button>
+    <button class="sub-btn amber-sub" onclick="showTab('merritt','doubt')">Reasonable Doubt</button>
+    <button class="sub-btn amber-sub" onclick="showTab('merritt','book')">Afraid of the Light</button>
+    <button class="sub-btn amber-sub" onclick="showTab('merritt','profile')">Psychological Profile</button>
+  </div>
+
+  <div id="merritt-case" class="tab active">
+    <section class="deep"><div class="inner">
+      <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+      <div class="label amber">The Prosecution</div>
+      <h2 class="section-head">The State's Case — <span class="amber">What They Had</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">The prosecution's case against Chase Merritt was entirely circumstantial. There was no murder weapon with his fingerprints. There was no blood evidence in his truck or home. No witness placed him at the Fallbrook residence on the night of the disappearance. The state built its case on four pillars: DNA in the family's vehicle, cell phone location data, QuickBooks financial manipulation, and a linguistic slip in an early interview.</p>
+          <table class="data-table" style="margin-top:1.5rem;">
+            <thead><tr><th>Evidence</th><th>Detail</th><th>Prosecution Reading</th><th>Defense Reading</th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--cream);">DNA on steering wheel</td><td style="color:var(--creamdim);font-size:0.78rem;">Merritt's DNA on steering wheel and gearshift of Isuzu Trooper</td><td style="color:var(--creamdim);font-size:0.78rem;">Placed him in the "getaway" car used to stage border crossing</td><td style="color:var(--creamdim);font-size:0.78rem;">Transfer DNA — he drove that vehicle frequently for work</td></tr>
+              <tr><td style="color:var(--cream);">Cell pings Feb 6</td><td style="color:var(--creamdim);font-size:0.78rem;">Phone pinged towers near Victorville/Mojave on Feb 6</td><td style="color:var(--creamdim);font-size:0.78rem;">He drove bodies to desert for burial</td><td style="color:var(--creamdim);font-size:0.78rem;">2010 CSLI = sector coverage, not GPS; desert tower covers hundreds of sq miles; he regularly traveled this route</td></tr>
+              <tr><td style="color:var(--cream);">QuickBooks entries</td><td style="color:var(--creamdim);font-size:0.78rem;">Merritt login used Feb 1; checks backdated to Feb 4; ~$21,000</td><td style="color:var(--creamdim);font-size:0.78rem;">Premeditated theft he needed to cover up</td><td style="color:var(--creamdim);font-size:0.78rem;">Legitimate bulk payouts; sloppy bookkeeping between trusting partners; Joseph authorized it</td></tr>
+              <tr><td style="color:var(--cream);">Linguistic slip</td><td style="color:var(--creamdim);font-size:0.78rem;">Spoke about Joseph in past tense before bodies found</td><td style="color:var(--creamdim);font-size:0.78rem;">Classic guilty tell — knew Joseph was dead</td><td style="color:var(--creamdim);font-size:0.78rem;">Grief and fear; not uncommon in traumatized individuals who fear the worst</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="verdict-box doubt">
+            <div class="verdict-label" style="color:var(--ice);">The Core Problem</div>
+            <p class="body sm">Every pillar of the prosecution's case has an equally plausible innocent explanation. The DNA is transfer DNA from a business partner who drove the vehicle regularly. The cell pings are proximity data in a region he regularly traveled. The QuickBooks entries may be sloppy authorized accounting. The past tense is grief.</p>
+            <p class="body sm" style="margin-bottom:0;">None of this proves innocence. But in a death penalty case built entirely on circumstantial evidence, the state's failure to produce any physical evidence at the alleged murder scene — a suburban home where four people were supposedly bludgeoned to death with a sledgehammer — is not a footnote. It is the central fact of the case.</p>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="merritt-doubt" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">The Defense</div>
+      <h2 class="section-head">Reasonable <span class="amber">Doubt</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">The motive assigned to Merritt is disproportionate to the crime in a way that should have troubled the jury. The prosecution argued he murdered four people — including two toddlers — to cover up the theft of approximately $21,000. At the same time, Joseph McStay had over $100,000 in accessible liquid bank accounts. Joseph had recently loaned Merritt $14,000 without requiring formal documentation. Their relationship was characterized by Joseph floating money to his struggling partner.</p>
+          <p class="body">The logical problem: if Merritt needed money, his established and proven method was to simply ask Joseph. Joseph had already loaned him $14,000. They met for lunch at a Chick-fil-A on the day of the disappearance. If money was the issue, Merritt had a meal's worth of opportunity to ask for more — and a track record suggesting Joseph would have said yes.</p>
+          <p class="body">Killing Joseph did not solve Merritt's financial problems. It eliminated them. Joseph McStay was the only source of Merritt's income. Without Joseph to design, sell, and manage the fountain business, Merritt had no work. The prosecution asks us to believe a man murdered his golden goose — and both toddlers — over $21,000.</p>
+        </div>
+        <div>
+          <div class="infobox amber">
+            <span class="infobox-title">The Motive Problem</span>
+            <div class="fact-row"><span class="fact-label">Alleged motive</span><span class="fact-value">Cover up theft of ~$21,000 in forged QuickBooks checks</span></div>
+            <div class="fact-row"><span class="fact-label">Bank accounts</span><span class="fact-value">$100,000+ left untouched in accessible accounts</span></div>
+            <div class="fact-row"><span class="fact-label">Prior loan</span><span class="fact-value">Joseph had recently loaned Merritt ~$14,000 — no documentation required</span></div>
+            <div class="fact-row"><span class="fact-label">Last meeting</span><span class="fact-value">Chick-fil-A, Rancho Cucamonga — day of disappearance; Merritt had opportunity to simply ask for more</span></div>
+            <div class="fact-row"><span class="fact-label">Financial logic</span><span class="fact-value">Killing Joseph = killing his only income source; the murder made his financial situation worse, not better</span></div>
+          </div>
+          <div class="infobox red" style="margin-top:1rem;">
+            <span class="infobox-title">The Physical Evidence Gap</span>
+            <p class="body sm" style="margin:0;">Three to four people bludgeoned to death with a 3-pound sledgehammer in a residential home produces catastrophic blood spatter. The Fallbrook home showed zero blood, zero bone fragments, zero physical evidence of violence. The prosecution's theory requires a single middle-aged overweight smoker to have cleaned a crime scene to forensic-grade standards in an extremely short window — and then left a bowl of rotting popcorn on the couch.</p>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="merritt-book" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">The Manuscript</div>
+      <h2 class="section-head">Afraid of <span class="amber">the Light</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">Before he was formally charged, Merritt was writing a book. The manuscript, titled <em>Afraid of the Light</em>, was his pre-emptive strike — an extended public defense framed as a memoir. Its central thesis: Joseph McStay had been afraid of his own wife. Summer was controlling, volatile, and secretly dangerous. Joseph had been feeling sick because Summer was poisoning him.</p>
+          <p class="body">Merritt's most audacious move was attempting to recruit Patrick McStay — Joseph's own father — as a co-author. Patrick appeared to cooperate while actually gathering intelligence on Merritt's activities. The family later confirmed Joseph had genuinely been ill in the days before the disappearance, which Merritt hoped would validate the poisoning narrative.</p>
+          <p class="body">When the bodies were found in 2013 and all four showed blunt force trauma, the poisoning theory disintegrated. But the manuscript's underlying strategy was sophisticated: anchor the lies in verifiable truths about Summer's genuine eccentricities, then extend those truths into a fiction that pointed all suspicion toward a dead woman who could not defend herself.</p>
+        </div>
+        <div>
+          <div class="quote amber">"Was Chase Merritt an evil genius trying to frame a dead woman — or was he a flawed guy who knew Summer had dragged his best friend into a deadly hidden world? The book tries to answer the question and ends up asking it louder."<span class="attr">This archive's reading of "Afraid of the Light"</span></div>
+          <div class="infobox amber" style="margin-top:1rem;">
+            <span class="infobox-title">Two Readings of the Book</span>
+            <div style="padding:0.8rem 0;border-bottom:1px solid var(--rule);">
+              <span class="mono sm block amber" style="margin-bottom:0.3rem;">Reading A: Guilty Man Creating a Scapegoat</span>
+              <p class="body sm" style="margin:0;">Merritt killed the family, knew the bodies would eventually be found, and wrote the book to pre-install a false narrative before the investigation reached him. He used Summer's real eccentricities because they were usable — the kind of strange true things that make fictional conclusions seem plausible.</p>
+            </div>
+            <div style="padding:0.8rem 0;">
+              <span class="mono sm block amber" style="margin-bottom:0.3rem;">Reading B: Frightened Man Telling a Truth</span>
+              <p class="body sm" style="margin:0;">Merritt knew something about Summer's hidden world that he was too frightened to state directly — perhaps because whatever she was connected to could reach him too. The book was a clumsy, frightened attempt to tell the investigators where to look without explicitly naming something dangerous.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="merritt-profile" class="tab">
+    <section class="deep"><div class="inner">
+      <div class="label amber">Psychological Analysis</div>
+      <h2 class="section-head">Profile — <span class="amber">Does He Fit?</span></h2>
+      <div class="grid2">
+        <div>
+          <p class="body">The psychological profile required for the crime the prosecution described does not fit what is known about Chase Merritt. Bludgeoning four people to death — including two toddlers aged three and four — with a sledgehammer requires either extreme rage, extreme psychological detachment, or a clinical absence of empathy. Merritt presents as none of these.</p>
+          <p class="body">The choice of victims is the deepest psychological problem in the state's case. If Merritt needed to eliminate Joseph to cover a financial crime, he had no shortage of opportunities to do so when Joseph was alone. They visited job sites together. They drove together. They met for lunch. Choosing to kill a man in a house with his wife and two small children — then killing the children — requires either extreme personal hatred for the entire family unit, or a pathological "erase all witnesses" compulsion that Merritt's personal history does not support.</p>
+          <p class="body">Contrast this with the psychological profile of a crime of passion or obsessive jealousy. An ex-boyfriend who watched Summer build a happy life with a husband and two children might experience exactly the kind of rage required to erase that entire picture. A financial dispute over $21,000 does not.</p>
+        </div>
+        <div>
+          <div class="infobox red">
+            <span class="infobox-title">The "Family Annihilation" Problem</span>
+            <p class="body sm" style="margin:0 0 0.6rem;">Family annihilation — the killing of an entire family unit — is one of the most psychologically specific crime types. It almost always involves:</p>
+            <div class="bullet-list" style="margin:0;">
+              <div class="bullet-item"><span class="dot red">◆</span><p>A primary target within the family toward whom extreme personal rage is directed</p></div>
+              <div class="bullet-item"><span class="dot red">◆</span><p>An "erasure" psychology — destroying everything the primary target built</p></div>
+              <div class="bullet-item"><span class="dot red">◆</span><p>Deep personal knowledge of the family's routines and vulnerabilities</p></div>
+              <div class="bullet-item"><span class="dot red">◆</span><p>Either intimate familiarity or extreme hatred — not a financial dispute with a business partner</p></div>
+            </div>
+          </div>
+          <p class="body sm italic" style="margin-top:1rem;">The prosecution's theory requires Merritt to have committed a psychologically specific "erasure" crime for purely financial reasons. Most forensic psychologists would flag this as an inconsistent motive. The archive notes it as an unresolved tension in the conviction.</p>
+        </div>
+      </div>
+    </div></section>
+  </div>
+</div>
+
+<div id="page-kavanaugh" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <span class="badge suspect">Uninvestigated Suspect</span>
+    <div style="margin-top:0.8rem;">
+      <div class="mono sm amber block">Dan Kavanaugh · Web Developer · Business Associate</div>
+      <div class="page-header-title">Dan <span class="amber">Kavanaugh</span></div>
+      <p class="body" style="max-width:680px;margin-top:0.5rem;">He had full digital access. He drained the accounts after the family vanished. He ducked a subpoena. Caitlin Rother says he may have "gotten away with murder."</p>
+    </div>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The Ignored Suspect</div>
+    <h2 class="section-head">What Investigators <span class="amber">Missed</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">Dan Kavanaugh was the digital infrastructure of Earth Inspired Products. He ran the website that generated leads for Joseph's fountain business, managed the servers and domain, handled the QuickBooks accounting infrastructure, and maintained access to the business's PayPal account. He received a commission — reportedly 10–15% — on every sale his lead generation produced.</p>
+        <p class="body">He was reportedly in Hawaii on February 4, 2010 — the day of the disappearance. This alibi, combined with law enforcement's rapid pivot to Chase Merritt once the financial QuickBooks anomalies emerged, meant Kavanaugh was never seriously investigated. He later ducked a subpoena to avoid testifying at the Merritt trial — a fact that Caitlin Rother's 2025 book identifies as a significant red flag.</p>
+        <p class="body">After the family disappeared, Kavanaugh did not grieve quietly. He accessed the business's PayPal account and transferred thousands of dollars. He claimed this was to "protect the business" and collect what he was owed. The defense argued this demonstrated both the digital access and the financial motive to have orchestrated the murders — and that Kavanaugh had done exactly what a person would do if they had just eliminated the gatekeepers and were seizing control of the revenue stream.</p>
+      </div>
+      <div>
+        <div class="infobox amber">
+          <span class="infobox-title">Kavanaugh — The Profile</span>
+          <div class="fact-row"><span class="fact-label">Role</span><span class="fact-value">Web developer / digital infrastructure for EIP</span></div>
+          <div class="fact-row"><span class="fact-label">Physical access</span><span class="fact-value">Low — not a frequent home visitor in Fallbrook</span></div>
+          <div class="fact-row"><span class="fact-label">Digital access</span><span class="fact-value">Total — servers, domain, QuickBooks, PayPal</span></div>
+          <div class="fact-row"><span class="fact-label">Alibi</span><span class="fact-value">Reportedly in Hawaii Feb 4 — digital alibis can be faked or pre-arranged</span></div>
+          <div class="fact-row"><span class="fact-label">Post-disappearance</span><span class="fact-value">Immediately transferred thousands from Joseph's PayPal; claimed "protecting business"</span></div>
+          <div class="fact-row"><span class="fact-label">Legal cooperation</span><span class="fact-value">Ducked subpoena to avoid testifying at Merritt trial</span></div>
+          <div class="fact-row"><span class="fact-label">Documentary admission</span><span class="fact-value">"Two Shallow Graves" — admitted to accessing accounts after disappearance</span></div>
+          <div class="fact-row"><span class="fact-label">Rother's verdict</span><span class="fact-value">"Down to the Bone" — names Kavanaugh as possible suspect who "got away with murder"</span></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <div class="hr amber"></div>
+  <section><div class="inner">
+    <div class="label amber">The Technical Question</div>
+    <h2 class="section-head">Could He Have <span class="amber">Planted the Evidence?</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">The most significant argument against Kavanaugh as a sole perpetrator is the technical sophistication required to remotely plant the Mexico web searches on the family's home computer. In 2010, injecting false entries into a browser's SQLite history database was technically achievable — but required either physical access to the machine or a persistent remote access connection that would leave traces in router logs and system event logs that were never examined.</p>
+        <p class="body">The key finding: the digital forensics investigation was so narrow in its mandate — find Mexico evidence — that it never verified whether the browser history entries were made by a human session or injected programmatically. No router logs were ever analyzed. No check was ever performed for VNC or RDP remote access software of the kind Kavanaugh might have installed as part of his "tech support" role for the business.</p>
+        <p class="body">Kavanaugh admitted in the documentary "Two Shallow Graves" that he accessed the accounts after the disappearance. If he was capable of bypassing PayPal's 2010 security protocols to drain the accounts, the leap to "capable of planting browser history" is not as implausible as the prosecution suggested.</p>
+      </div>
+      <div>
+        <div class="infobox">
+          <span class="infobox-title">The Physical Access Problem</span>
+          <p class="body sm" style="margin:0 0 0.6rem;">Kavanaugh's low physical access to the Fallbrook home is the strongest argument against him as the solo perpetrator. The murders — if they occurred at the home — required someone to overpower Joseph, Summer, and control two small children. That requires physical presence. Kavanaugh's alibi is Hawaii.</p>
+          <p class="body sm" style="margin:0;">The counter: physical presence could have been provided by an accomplice Kavanaugh hired or coordinated with. The digital staging (browser searches, QuickBooks manipulation) and the financial theft after the fact could have been entirely Kavanaugh's operation. The archive notes: there is currently no evidence of coordination between Kavanaugh and any physical perpetrator.</p>
+        </div>
+        <div class="verdict-box doubt" style="margin-top:1rem;">
+          <div class="verdict-label" style="color:var(--ice);">Archive Position</div>
+          <p class="body sm" style="margin:0;">Dan Kavanaugh had a stronger financial motive than Chase Merritt, demonstrably greater digital access, documented post-disappearance financial predation, and deliberately avoided testifying. The investigation never seriously examined him. The prosecution never had to explain why he drained the accounts. This archive considers Kavanaugh an uninvestigated suspect whose role in this case remains an open question.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-exboyfriend" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <span class="badge open">Named by Defense — Not Investigated</span>
+    <div style="margin-top:0.8rem;">
+      <div class="mono sm ice block">Unnamed · Summer McStay's Former Partner</div>
+      <div class="page-header-title">The <span class="ice">Ex-Boyfriend</span></div>
+      <p class="body" style="max-width:680px;margin-top:0.5rem;">Presented by the defense at trial. Reportedly still obsessed with Summer. Represents everything the investigation chose not to look at once it found Merritt's financial trail.</p>
+    </div>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The Untraveled Road</div>
+    <h2 class="section-head">Who He Is and Why He <span class="amber">Matters</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">Summer McStay's former boyfriend was introduced by the defense team during the trial. He was reportedly still deeply attached to Summer and, by some accounts, obsessive about her — a man who had not moved on from the relationship while Summer had built an entirely new life, a new name, a new family, and a renovated house with someone else.</p>
+        <p class="body">The defense did not need to prove this man was the killer. They needed to prove that law enforcement had failed to adequately investigate him. By introducing a viable alternative suspect with a strong emotional motive — one the police had ignored entirely once Chase Merritt's financial anomalies emerged — they had a clear pathway to reasonable doubt.</p>
+        <p class="body">The psychological significance of this person, named or unnamed, is substantial. Bludgeoning an entire family to death with a sledgehammer — including striking two toddlers aged three and four — is a crime of extreme personal rage. It fits the profile of someone consumed by the desire to erase the life a woman built with someone else. It does not fit the profile of a bookkeeping dispute between business partners.</p>
+        <p class="body">The archive notes: if Summer's identity fluidity included past relationships she kept carefully hidden, the possibility that someone from that buried past resurfaced into the family's life is not merely a defense strategy. It is an uninvestigated investigative lead.</p>
+      </div>
+      <div>
+        <div class="infobox">
+          <span class="infobox-title">Why This Suspect Shifts Everything</span>
+          <div class="bullet-list">
+            <div class="bullet-item"><span class="dot">◆</span><p>Changes the primary target: if Summer was the target, Joseph and the children are collateral erasure — not the inverse of the prosecution's theory</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>The psychological profile of bludgeoning an entire family matches obsessive rage far better than financial desperation</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Explains the absence of business-related digital evidence — if Summer was the target, the fountain business is irrelevant</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Summer's deliberately hidden past means this person may have been unknown even to Joseph</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>The investigation never seriously pursued this angle once Merritt's QuickBooks anomalies appeared</p></div>
+          </div>
+        </div>
+        <div class="verdict-box open" style="margin-top:1rem;">
+          <div class="verdict-label" style="color:var(--amber);">The Tunnel Vision Problem</div>
+          <p class="body sm" style="margin:0;">The ex-boyfriend represents the "untraveled roads" of the investigation. If law enforcement spent three years looking for a family in Mexico, and then immediately locked onto the business partner upon finding the bodies, how many viable suspects in Summer's personal orbit simply slipped through the cracks? The archive considers this an open question.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-gravesite" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <div class="mono sm ice block">Physical Analysis · Mojave Desert · Victorville</div>
+    <div class="page-header-title">The <span class="ice">Gravesite</span></div>
+    <p class="body" style="max-width:680px;margin-top:0.5rem;">Fifty yards from Interstate 15. Three tons of hardpan. A 52-year-old overweight smoker. The physics of this burial site may be the single most persuasive argument against a lone killer.</p>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The Biomechanics</div>
+    <h2 class="section-head">What It <span class="amber">Actually Takes</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">The gravesite near Victorville sits approximately 50 yards off a dirt road, within sight and earshot of Interstate 15 — one of the busiest freight and commuter corridors in the American Southwest. Traffic runs 24 hours a day. Truck headlights sweep the desert at regular intervals. A person working with a flashlight in that area is visible to passing vehicles.</p>
+        <p class="body">The soil is desert hardpan — a compacted mixture of sand, gravel, and caliche, a calcium carbonate-cemented layer that effectively becomes nature's concrete. You cannot dig through it with a standard spade. Every strike requires a pickaxe, mattock, or digging bar. The sound of steel striking hardpan echoes clearly in cold desert air — directly adjacent to a busy interstate.</p>
+        <p class="body">Two graves. Approximately 5 feet long, 3 feet wide, 2 feet deep each. That is 60 cubic feet of compacted earth, weighing approximately 6,000 pounds. For a healthy athletic adult, digging one such hole in standard soil might take an hour. In desert hardpan, working in the dark, a conservative estimate is 2–3 hours per grave. The total operation — drive from Fallbrook to Victorville, unload and place four bodies, dig both graves, fill and tamp down — is a 5–7 hour minimum under ideal conditions.</p>
+      </div>
+      <div>
+        <div class="infobox red">
+          <span class="infobox-title">The Physics Problem</span>
+          <div class="fact-row"><span class="fact-label">Visibility</span><span class="fact-value">~50 yards from I-15 — visible to passing headlights, vehicles, highway patrol</span></div>
+          <div class="fact-row"><span class="fact-label">Soil type</span><span class="fact-value">Desert hardpan / caliche — requires pickaxe, not spade; strikes echo loudly</span></div>
+          <div class="fact-row"><span class="fact-label">Volume to excavate</span><span class="fact-value">2 graves × ~30 cubic feet = 60 cubic feet compacted earth ≈ 6,000 lbs</span></div>
+          <div class="fact-row"><span class="fact-label">Time estimate</span><span class="fact-value">2–3 hours per grave in hardpan = 4–6 hours digging alone</span></div>
+          <div class="fact-row"><span class="fact-label">Total operation</span><span class="fact-value">Drive + unload bodies + dig both graves + fill + flee = 5–7 hours minimum</span></div>
+          <div class="fact-row"><span class="fact-label">Merritt in 2010</span><span class="fact-value">Age 52, overweight, heavy smoker, reported back issues</span></div>
+          <div class="fact-row"><span class="fact-label">Defense reconstruction</span><span class="fact-value">"Two Shallow Graves" — defense team physically tested the site and called solo digging implausible</span></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <div class="hr amber"></div>
+  <section><div class="inner">
+    <div class="label amber">What the Site Suggests</div>
+    <h2 class="section-head">Multiple Perpetrators or <span class="amber">Different Suspects Entirely</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">If we accept the physical constraints of the gravesite — 50 yards from a busy interstate, hardpan soil requiring hours of noisy excavation, a 52-year-old overweight smoker as the alleged solo digger — the prosecution's lone-killer theory develops a serious structural crack.</p>
+        <p class="body">The "pre-dug graves" theory, which would sidestep the timing problem, creates its own impossibilities. The area around Interstate 15 near Victorville is actively traveled by motorcyclists, off-road vehicles, and recreational users. Pre-digging two large grave-sized holes in that location without attracting attention would be extremely difficult unless presented as some kind of legitimate activity — and there is no evidence of any such cover.</p>
+        <p class="body">The shallow nature of the graves — 2 feet deep — suggests either multiple people working quickly under time pressure, or a solo actor in a state of exhaustion and panic who simply could not dig any deeper. The "dump and run" quality of the site points toward the former: multiple perpetrators working fast to get off the road and out of the area before dawn, or a passing truck's headlights swept through.</p>
+      </div>
+      <div>
+        <div class="infobox amber">
+          <span class="infobox-title">Three Theories on the Burial</span>
+          <div style="padding:0.8rem 0;border-bottom:1px solid var(--rule);">
+            <span class="mono sm block amber" style="margin-bottom:0.3rem;">Theory A: Merritt with Accomplice</span>
+            <p class="body sm" style="margin:0;">Merritt killed or arranged the killings and called someone for help with disposal. The physics of the dig requires it. But there is no evidence of any accomplice — no communications, no forensics, no witness. If an accomplice exists, they have been perfectly silent.</p>
+          </div>
+          <div style="padding:0.8rem 0;border-bottom:1px solid var(--rule);">
+            <span class="mono sm block amber" style="margin-bottom:0.3rem;">Theory B: Different Perpetrators Entirely</span>
+            <p class="body sm" style="margin:0;">People capable of efficiently digging two graves in desert hardpan next to an interstate, loading four bodies, and escaping without detection are not a 52-year-old overweight bookkeeper and an unnamed friend. They suggest a crew — possibly organized, possibly experienced in body disposal — of a different profile than Merritt.</p>
+          </div>
+          <div style="padding:0.8rem 0;">
+            <span class="mono sm block amber" style="margin-bottom:0.3rem;">Theory C: Staggered Timeline</span>
+            <p class="body sm" style="margin:0;">The family was not all killed at once. Joseph was targeted first, separately. Summer and the children were lured out and killed at a different location. The bodies were transported to the Mojave from multiple locations or held somewhere before being brought to the gravesite — explaining why the Trooper sat for four days before appearing at the border.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-digitalfail" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <div class="mono sm ice block">Investigation Failure · Chain of Custody · Digital Evidence</div>
+    <div class="page-header-title">Digital Forensics <span class="ice">Failure</span></div>
+    <p class="body" style="max-width:680px;margin-top:0.5rem;">The investigation looked for intent and completely missed method. Three years of the wrong theory. A contaminated crime scene. An FBI report nobody shared. A laptop that left the house before the forensics arrived.</p>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The Systematic Failures</div>
+    <h2 class="section-head">What Was <span class="amber">Never Examined</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">The digital forensics investigation into the McStay case was shaped by tunnel vision from the first day. San Diego County investigators filed their digital forensics requests with a single mandate: find evidence of a Mexico connection. They were not asking who had accessed the machines, how the browser history was created, or whether a remote session had occurred. They were looking for confirmation of a theory they had already accepted.</p>
+        <p class="body">Digital forensic technician Michael Schroeder testified at trial that his analysis was "compartmentalized" — he had carved out the internet searches but had not performed "substantive investigative work" to determine whether other files or remote access tools were present on the machines. He was also unaware, at the time of his testimony, that a separate FBI regional computer forensic lab report existed on the same machines. Nobody had shared it with him. The various agencies investigating the case had no master "access point" map.</p>
+        <p class="body">The chain of custody was catastrophically compromised before the forensics even began. Joseph's mother and his brother Michael entered the Fallbrook home shortly after the disappearance and cleaned it with bleach. Michael McStay admitted to removing a laptop from the home before law enforcement had completed a forensic sweep. Any access log data that might have been recovered from that machine became legally disputable the moment it left the house in Michael's hands.</p>
+      </div>
+      <div>
+        <div class="infobox red">
+          <span class="infobox-title">What Was Never Done</span>
+          <div class="bullet-list">
+            <div class="bullet-item"><span class="dot red">◆</span><p>Full forensic imaging of device registry and system logs — never requested</p></div>
+            <div class="bullet-item"><span class="dot red">◆</span><p>Router log analysis — never performed; no check for MAC addresses or external sessions</p></div>
+            <div class="bullet-item"><span class="dot red">◆</span><p>RDP/VNC remote access check — never performed; Kavanaugh as "tech guy" may have had access installed</p></div>
+            <div class="bullet-item"><span class="dot red">◆</span><p>HP laptop analysis — largely ignored despite showing activity on February 8</p></div>
+            <div class="bullet-item"><span class="dot red">◆</span><p>Browser history authentication — no verification of whether entries were human-generated or injected into SQLite database</p></div>
+            <div class="bullet-item"><span class="dot red">◆</span><p>Inter-agency coordination — FBI report and Sheriff's report never cross-referenced</p></div>
+          </div>
+        </div>
+        <div class="infobox amber" style="margin-top:1rem;">
+          <span class="infobox-title">The HP Laptop Mystery</span>
+          <p class="body sm" style="margin:0;">The family had two primary computers: an eMachine desktop and a Hewlett-Packard laptop. Forensic focus was almost entirely on the eMachine because that was where the Mexico searches were found. The HP showed activity on February 8, 2010 — the same day the Trooper was found at the border. The prosecution attributed this to an automated virus scan. The task scheduler and event logs that would prove it was automated — rather than a human session — were never fully verified in a manner that cleared the air at trial.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-finances" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <div class="mono sm amber block">Financial Analysis · Earth Inspired Products</div>
+    <div class="page-header-title">Financial <span class="amber">Reality</span></div>
+    <p class="body" style="max-width:680px;margin-top:0.5rem;">$100,000 left untouched. Income never audited. A motive that barely survives scrutiny. What the family's actual financial picture says about this case.</p>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The Business</div>
+    <h2 class="section-head">Earth Inspired <span class="amber">Products</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">Earth Inspired Products was a classic "feast or famine" enterprise. Joseph McStay designed and brokered large, custom indoor water features — decorative fountains for commercial spaces, restaurants, dental offices, and wealthy homeowners. These were not tabletop units. They were massive architectural statements, priced in the tens of thousands of dollars each. Joseph managed sales, design, and relationships. Merritt built them. Kavanaugh generated the leads through the website.</p>
+        <p class="body">The income was sporadic and came in large bursts. Joseph might go weeks without a major sale, then land a $30,000 contract. The business model created extreme financial volatility for everyone in the chain: Merritt needed advances when there were no active contracts; Kavanaugh felt his commissions were insufficient relative to the leads he generated; Summer managed the books and was increasingly the gatekeeper who saw everything.</p>
+        <p class="body">In early 2010, the business was operating in the aftermath of the 2008 financial crisis. Earth Inspired Products sold pure luxury items. Selling $15,000 decorative water features during a severe recession was becoming progressively harder. Joseph was feeling the pressure of maintaining lead generation and closing deals.</p>
+      </div>
+      <div>
+        <div class="infobox amber">
+          <span class="infobox-title">The Family's Financial Situation</span>
+          <div class="fact-row"><span class="fact-label">Bank accounts</span><span class="fact-value">$100,000+ in liquid accessible accounts at time of disappearance — left untouched</span></div>
+          <div class="fact-row"><span class="fact-label">Home situation</span><span class="fact-value">Recently purchased Fallbrook fixer-upper; Summer aggressively renovating = high cash burn rate</span></div>
+          <div class="fact-row"><span class="fact-label">Business model</span><span class="fact-value">Feast or famine — sporadic large contracts, not steady monthly income</span></div>
+          <div class="fact-row"><span class="fact-label">2010 context</span><span class="fact-value">Post-2008 recession; luxury goods market severely depressed</span></div>
+          <div class="fact-row"><span class="fact-label">Life insurance</span><span class="fact-value">Not a primary motive factor — Merritt and Kavanaugh were not beneficiaries</span></div>
+          <div class="fact-row"><span class="fact-label">Income audit</span><span class="fact-value">Never conducted — sources of the $100k were never forensically verified</span></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <div class="hr amber"></div>
+  <section><div class="inner">
+    <div class="label amber">The Unasked Question</div>
+    <h2 class="section-head">Where Did the <span class="amber">Money Come From?</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">Both the San Diego and San Bernardino investigations audited the financial outflow — the QuickBooks manipulations, the PayPal transfers, the check forgeries. Neither investigation performed a comprehensive forensic audit of the income sources. They took for granted that the $100,000 in the family's accounts was purely the result of selling indoor fountains. The question of whether every dollar in those accounts had a verifiable, legitimate origin was never rigorously asked.</p>
+        <p class="body">Earth Inspired Products operated in a sector with notable characteristics: cash-heavy transactions, large hollow custom crates shipped internationally and across state lines, and a relatively opaque supply chain. This does not make the business a criminal enterprise. It makes it the type of business that organized crime networks sometimes exploit — as a front, as a logistics provider, or as a money laundering vehicle. The archive notes this not as an accusation but as an uninvestigated possibility.</p>
+        <p class="body">The "organized crime" theory is speculative and unsupported by any currently public evidence. It is included here because it is a legitimate investigative track that was never pursued — and because Summer McStay's identity history, her deliberate obscuring of her Hispanic heritage, and her comfort with self-reinvention are all patterns that can be consistent with, though not proof of, connections to the organized fraud and organized crime ecosystems of Southern California.</p>
+      </div>
+      <div>
+        <div class="quote amber">"Did the police lock up Chase Merritt for stealing $21,000 because they completely missed a multi-million dollar shadow conflict operating right under their noses? We don't know. That's exactly the problem."<span class="attr">This archive's position</span></div>
+        <div class="infobox" style="margin-top:1rem;">
+          <span class="infobox-title">The Motive Arithmetic Problem</span>
+          <p class="body sm" style="margin:0 0 0.5rem;">If Chase Merritt killed Joseph McStay to cover up the theft of $21,000, he simultaneously:</p>
+          <div class="bullet-list" style="margin:0;">
+            <div class="bullet-item"><span class="dot">◆</span><p>Eliminated his only source of income</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Killed a man who had already loaned him $14,000 without documentation</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Chose not to simply ask for more money at their Chick-fil-A meeting the same day</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Left $100,000 in the bank that he could not access</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Risked the death penalty for less than one year of modest income</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-ramos" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <span class="badge disputed">Prosecutorial Misconduct — Documented</span>
+    <div style="margin-top:0.8rem;">
+      <div class="mono sm red block">Mike Ramos · San Bernardino County DA · 2003–2018</div>
+      <div class="page-header-title">Ramos &amp; <span style="color:var(--redbright);">Jurisdiction</span></div>
+      <p class="body" style="max-width:680px;margin-top:0.5rem;">The case should have been tried in San Diego County. It wasn't. The man who prosecuted it lost his law license for destroying evidence. The conviction he built deserves scrutiny through that lens.</p>
+    </div>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The Jurisdictional Anomaly</div>
+    <h2 class="section-head">San Diego vs. <span class="amber">San Bernardino</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">The prosecution's entire narrative placed the murders in the McStay family's home in Fallbrook, California — San Diego County. The bodies were discovered in November 2013 near Victorville in San Bernardino County. California law permits prosecution in the county where bodies are found if the exact location of the murder cannot be definitively established, or if the crime spans multiple jurisdictions.</p>
+        <p class="body">The anomaly: the prosecution was emphatically, repeatedly adamant that the murders occurred in the Fallbrook home. If that is true, the case legally belonged to San Diego County. San Diego County's response was to hand it to San Bernardino — almost certainly because San Diego had spent three years pushing the voluntary flight theory and watching the case go cold. The handoff was as much about institutional embarrassment as it was about legal jurisdiction.</p>
+        <p class="body">San Bernardino County District Attorney Mike Ramos was enthusiastic about taking it. He had a nationally prominent cold-case homicide with a death penalty attachment, a sympathetic victim (a family of four including two toddlers), and a national media following built up over three years of the "McStay mystery." For a DA publicly testing the waters for a California Attorney General run, this was not just a case. It was a campaign platform.</p>
+      </div>
+      <div>
+        <div class="infobox red">
+          <span class="infobox-title">The Jurisdictional Problem</span>
+          <div class="fact-row"><span class="fact-label">Alleged crime scene</span><span class="fact-value">Fallbrook, San Diego County</span></div>
+          <div class="fact-row"><span class="fact-label">Bodies found</span><span class="fact-value">Victorville area, San Bernardino County</span></div>
+          <div class="fact-row"><span class="fact-label">Trial location</span><span class="fact-value">San Bernardino County</span></div>
+          <div class="fact-row"><span class="fact-label">Legal basis</span><span class="fact-value">CA law: prosecution allowed where bodies found if crime location disputed</span></div>
+          <div class="fact-row"><span class="fact-label">The anomaly</span><span class="fact-value">Prosecution was adamant murders happened in San Diego — yet tried it in San Bernardino</span></div>
+          <div class="fact-row"><span class="fact-label">San Diego's motive</span><span class="fact-value">Botched 3-year investigation, institutional embarrassment — relieved to hand it off</span></div>
+          <div class="fact-row"><span class="fact-label">SB taxpayer impact</span><span class="fact-value">San Bernardino County funded massive death penalty trial for crime that likely occurred elsewhere</span></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <div class="hr amber"></div>
+  <section><div class="inner">
+    <div class="label amber">The Ramos Factor</div>
+    <h2 class="section-head">Win at All <span class="amber">Costs</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">Mike Ramos served as San Bernardino County District Attorney from 2003 to 2018. He was a high-visibility, death-penalty-forward prosecutor who was openly exploring higher political office — including a potential run for California Attorney General. The McStay case gave him something money could not buy: national media coverage, sustained public sympathy for the victims, and a death penalty conviction at the center of his campaign narrative.</p>
+        <p class="body">Critics and defense attorneys argued that Ramos pushed for an arrest and indictment of Merritt to capitalize on the media attention, even before the case had developed beyond entirely circumstantial evidence. The prosecution's own digital forensics witness admitted his analysis was "compartmentalized." The alleged crime scene in Fallbrook was pristine. The cell phone evidence was proximity data in a desert region Merritt regularly traveled. The motive was $21,000 against a backdrop of $100,000 untouched.</p>
+        <p class="body">Ramos lost his re-election bid in 2018, before the trial concluded. He was gone before the verdict he had architected was delivered. In mid-2025, the California State Bar made it official: Mike Ramos agreed to a six-month suspension of his law license for "grossly negligent misconduct" involving moral turpitude.</p>
+      </div>
+      <div>
+        <div class="infobox red">
+          <span class="infobox-title">The Ramos Misconduct — Documented</span>
+          <div class="fact-row"><span class="fact-label">Case</span><span class="fact-value">"Colonies" corruption case — separate from McStay</span></div>
+          <div class="fact-row"><span class="fact-label">Misconduct</span><span class="fact-value">Used personal devices and campaign email for case communications; deleted those messages after civil litigation began</span></div>
+          <div class="fact-row"><span class="fact-label">Admission</span><span class="fact-value">Agreed to suspension; admitted to suppressing evidence he had legal duty to produce</span></div>
+          <div class="fact-row"><span class="fact-label">Excuse</span><span class="fact-value">Claimed "ignorance" of record-keeping laws after 16 years as DA managing 200+ prosecutors</span></div>
+          <div class="fact-row"><span class="fact-label">State Bar finding</span><span class="fact-value">Excuse lacked credibility</span></div>
+          <div class="fact-row"><span class="fact-label">Suspension</span><span class="fact-value">Six months; two-year stayed suspension and probation</span></div>
+        </div>
+        <div class="verdict-box doubt" style="margin-top:1rem;">
+          <div class="verdict-label" style="color:var(--ice);">The Brady Implication</div>
+          <p class="body sm" style="margin:0;">In criminal law, the Brady rule requires the prosecution to turn over all exculpatory evidence. Mike Ramos has a documented, admitted history of deleting communications that hurt his office's position. In the McStay case: did investigators find digital footprints linking Kavanaugh to a hack, or statements from Summer's ex-boyfriend, and quietly bury them? There is no proof they did. There is now a documented precedent that Ramos's office was capable of it.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-rother" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <div class="mono sm ice block">Caitlin Rother · Published June 2025</div>
+    <div class="page-header-title">Down to the <span class="ice">Bone</span></div>
+    <p class="body" style="max-width:680px;margin-top:0.5rem;">An investigative journalist goes back through everything and asks whether justice was actually served. Published June 2025.</p>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">The Book</div>
+    <h2 class="section-head">What Rother <span class="amber">Found</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">Caitlin Rother is an investigative journalist known for methodical, deeply sourced true crime work. <em>Down to the Bone: A Missing Family's Murder and the Elusive Quest for Justice</em> was published in June 2025. It does not accept the 2019 conviction as the final word.</p>
+        <p class="body">Rother's central themes mirror the concerns of this archive: the botched initial investigation that spent three years pursuing a voluntary flight theory despite glaring red flags; the complete absence of physical evidence at the alleged Fallbrook murder scene; the existence of a suspect who was largely ignored and who later ducked a subpoena to avoid testifying; and the question of whether the right man is on death row.</p>
+        <p class="body">Her most significant contribution is the explicit naming of Dan Kavanaugh as a figure who, in her assessment, may have "gotten away with murder" — or at minimum, got away with a profoundly inadequate investigation. By framing the conviction as a "controversial trial" filled with "scenarios that defied logic," Rother provides external, published validation for the open-case approach this archive applies to the McStay murders.</p>
+      </div>
+      <div>
+        <div class="infobox">
+          <span class="infobox-title">Down to the Bone — Core Themes</span>
+          <div class="bullet-list">
+            <div class="bullet-item"><span class="dot">◆</span><p>Botched initial investigation — voluntary flight theory allowed trail to go cold for three years despite obvious red flags</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>No physical evidence — absence of blood and forensic material at alleged murder scene "defies logic"</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>The ignored suspect — Kavanaugh ducked a subpoena; Rother explicitly raises possibility he "got away with murder"</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Conspiracy possibility — even if Merritt was involved, may not have acted alone or may be a scapegoat for a broader network</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>True justice question — whether putting Merritt on death row actually served the McStay family</p></div>
+          </div>
+        </div>
+        <p class="body sm italic" style="margin-top:1rem;">Rother's book was published after this archive's foundational research was conducted. The convergence of her independent investigative conclusions with the archive's open-case framework is noted as corroboration, not as the source of the archive's analysis.</p>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div id="page-verdict" class="page">
+  <div class="page-header"><div class="page-header-inner">
+    <span class="badge open">Open Investigation</span>
+    <div style="margin-top:0.8rem;">
+      <div class="mono sm amber block">Archive Editorial Position</div>
+      <div class="page-header-title">Open <span class="amber">Verdict</span></div>
+      <p class="body" style="max-width:680px;margin-top:0.5rem;">The archive's honest accounting of what the evidence says, what was never investigated, and why the conviction of Chase Merritt should not be the last word.</p>
+    </div>
+  </div></div>
+  <section class="deep"><div class="inner">
+    <button class="back-btn" onclick="showPage('hub')">← McStay Files Hub</button>
+    <div class="label amber">What We Know</div>
+    <h2 class="section-head">The Case — <span class="amber">Honestly Assessed</span></h2>
+    <div class="grid2">
+      <div>
+        <p class="body">The McStay family was murdered. Joseph, Summer, Gianni, and Joseph Jr. are dead. Their bodies were found in the Mojave Desert in 2013. A 3-pound sledgehammer was in the grave with them. These are facts.</p>
+        <p class="body">Chase Merritt was convicted on entirely circumstantial evidence. His DNA was in a vehicle he regularly drove. His phone pinged towers in a region he regularly traveled. QuickBooks entries that may have been authorized show his name. He spoke about Joseph in the past tense. These are also facts — and each of them has an innocent explanation that the prosecution never fully eliminated.</p>
+        <p class="body">The crime scene showed no physical evidence of the crime the prosecution described. The digital forensics were examined with a narrow mandate that explicitly did not include looking for alternative explanations for the browser history. The primary investigating agency spent three years on the wrong theory. The prosecuting DA later lost his law license for destroying evidence in another case. An uninvestigated suspect with demonstrably greater digital access immediately transferred money out of the victim's business accounts after the disappearance and later refused to testify under subpoena.</p>
+        <p class="body">This archive does not know whether Chase Merritt killed the McStay family. It is possible he did. It is also possible that a man is on death row because an embarrassed San Diego Sheriff's Department handed a cold case to an ambitious District Attorney who needed a win, and the truth is still somewhere in the desert.</p>
+      </div>
+      <div>
+        <div class="verdict-box doubt">
+          <div class="verdict-label" style="color:var(--ice);">Open Questions — Unanswered</div>
+          <div class="bullet-list" style="margin:0;">
+            <div class="bullet-item"><span class="dot">◆</span><p>Was the family killed in the Fallbrook home? The physical evidence says no.</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Could a single 52-year-old man dig two hardpan graves 50 yards from I-15 alone and undetected?</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Were the Mexico web searches genuine, defensive, or planted?</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Was Dan Kavanaugh's digital access and post-disappearance financial predation ever seriously investigated?</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Was Summer McStay's past ever forensically audited for financial fraud or organized crime connections?</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Was EIP's income ever verified as entirely legitimate?</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Did Mike Ramos's office destroy or withhold any exculpatory evidence in this case?</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Was Summer's ex-boyfriend ever seriously investigated?</p></div>
+            <div class="bullet-item"><span class="dot">◆</span><p>Who are the people in the San Ysidro border crossing footage?</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <div class="hr amber"></div>
+  <section class="deep"><div class="inner">
+    <div class="label amber">Disclaimer</div>
+    <p class="body italic">Charles Merritt was convicted of four counts of first-degree murder in 2019 and is sentenced to death. All other persons of interest discussed on this site are named for research purposes only. No living person is accused of any crime. All analysis represents the views of this archive's researcher. This is research and opinion, not legal accusation.</p>
+  </div></section>
+</div>
+
+<footer style="background:var(--deep);padding:3rem 2rem;text-align:center;border-top:1px solid var(--rule);">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.1em;color:var(--ice);margin-bottom:0.8rem;">The McStay Files</div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;color:var(--icedim);margin-bottom:1rem;">truecrime.fluidfortune.com · An independent research archive</div>
+  <p style="font-size:0.72rem;font-style:italic;color:var(--creamdim);line-height:1.7;max-width:600px;margin:0 auto;">This is not entertainment. It is a record.</p>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  var page = document.getElementById('page-' + id);
+  if (page) { page.classList.add('active'); window.scrollTo(0,0); }
+  var btn = document.getElementById('nav-' + id);
+  if (btn) btn.classList.add('active');
+  var menu = document.getElementById('nav-menu');
+  if (menu) menu.classList.remove('open');
+}
+function showTab(page, tab) {
+  var prefix = page + '-';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach(function(t) {
+    if (t.classList.contains('tab')) t.classList.remove('active');
+  });
+  document.querySelectorAll('.sub-btn').forEach(function(b) { b.classList.remove('active'); });
+  var tabEl = document.getElementById(prefix + tab);
+  if (tabEl) tabEl.classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 52);
+}
+function toggleNav() {
+  var menu = document.getElementById('nav-menu');
+  menu.classList.toggle('open');
+  var btn = document.getElementById('nav-toggle');
+  btn.textContent = menu.classList.contains('open') ? 'Close ✕' : 'Sections ↓';
+}
+document.getElementById('nav-hub').classList.add('active');
+</script>
 </body>
 </html>
